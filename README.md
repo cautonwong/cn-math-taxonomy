@@ -649,3 +649,19 @@ python3 -m http.server 8000
 **商用授权：** 如需商业使用，请联系作者获取单独授权：X（Twitter）私信 [@hassanyehiaa](https://x.com/hassanyehiaa)、邮箱 [499749204@qq.com](mailto:499749204@qq.com)，或在本仓库 [提交 Issue](https://github.com/xiaoyang111222/cn-math-taxonomy/issues) 说明用途。
 
 This project is licensed under CC BY-NC 4.0. For commercial licensing, please contact the author via X [@hassanyehiaa](https://x.com/hassanyehiaa), email [499749204@qq.com](mailto:499749204@qq.com), or open an issue.
+
+
+## Docker 本地一键部署
+
+本仓库已内置生产级轻量 Nginx 镜像配置（`Dockerfile`、`docker-compose.yml`、`nginx.conf`），支持 Gzip 压缩、PWA Service Worker 正确缓存策略及全部静态模块（含 `learn/` 费曼精讲、`vocab/` 情景词境与牛津 3000、`algorithms/` 十大算法、`labs/` 互动实验室）：
+
+```bash
+# 一键构建并后台启动（默认监听本机 8080 端口）
+docker compose up -d --build
+
+# 如需指定自定义端口（例如 3000）
+PORT=3000 docker compose up -d --build
+
+# 浏览器访问
+# http://localhost:8080/
+```

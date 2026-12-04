@@ -90,4 +90,27 @@ test('algorithms-top10.json 包含完整的 10 大算法', () => {
   });
 });
 
+test('牛津 3000 词表与 66 组双语对话数据完整', () => {
+  const oxw = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/oxford-3000.json'), 'utf8'));
+  const oxd = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/oxford-dialogues.json'), 'utf8'));
+  assert.ok(oxw.total >= 2900);
+  assert.equal(oxd.totalThemes, 10);
+  assert.equal(oxd.totalScenes, 66);
+});
+
+test('互动实验室板块与 Docker 本地部署文件齐全', () => {
+  for (const rel of ['labs/index.html', 'labs/app.js', 'labs/style.css', 'Dockerfile', 'docker-compose.yml', 'nginx.conf', '.dockerignore']) {
+    assert.ok(fs.existsSync(path.join(ROOT, rel)), '缺少 ' + rel);
+  }
+  const df = fs.readFileSync(path.join(ROOT, 'Dockerfile'), 'utf8');
+  assert.match(df, /COPY learn/);
+  assert.match(df, /COPY vocab/);
+  assert.match(df, /COPY algorithms/);
+  assert.match(df, /COPY labs/);
+  for (const rel of ['index.html', 'explore/index.html', 'diagnose/index.html', 'learn/index.html', 'vocab/index.html', 'algorithms/index.html', 'labs/index.html', 'children/index.html']) {
+    const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    assert.match(html, /实验室/, rel + ' 缺少实验室入口');
+  }
+});
+
 console.log('\n' + passed + ' passed');

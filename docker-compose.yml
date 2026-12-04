@@ -1,0 +1,9 @@
+services:
+  cn-math-taxonomy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cn-math-taxonomy
+    ports:
+      - "${PORT:-8080}:80"
+    restart: unless-stopped
