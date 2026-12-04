@@ -3,7 +3,7 @@
  * 改了 SHELL 或 DATA 列表、或数据结构变了，就把 VERSION 加一。 */
 'use strict';
 
-var VERSION = 'v27';
+var VERSION = 'v28';
 var CACHE = 'cnm-pwa-' + VERSION;
 var SCOPE = self.registration.scope;
 
@@ -25,6 +25,12 @@ var SHELL = [
   'learn/',
   'learn/app.js',
   'learn/style.css',
+  'vocab/',
+  'vocab/app.js',
+  'vocab/style.css',
+  'algorithms/',
+  'algorithms/app.js',
+  'algorithms/style.css',
   'assets/site.css',
   'assets/explore.css',
   'assets/home.js',
@@ -54,7 +60,9 @@ var DATA = [
   'data/questions.json',
   'data/id-aliases.json',
   'data/tutorial-index.json',
-  'data/tutorial-map.json'
+  'data/tutorial-map.json',
+  'data/vocab-stories.json',
+  'data/algorithms-top10.json'
 ];
 
 function abs(path) { return new URL(path, SCOPE).href; }

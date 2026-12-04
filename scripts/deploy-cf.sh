@@ -28,6 +28,8 @@ cp -a "$ROOT/explore" "$DIST/"
 cp -a "$ROOT/diagnose" "$DIST/"
 cp -a "$ROOT/children" "$DIST/"
 cp -a "$ROOT/learn" "$DIST/"
+cp -a "$ROOT/vocab" "$DIST/"
+cp -a "$ROOT/algorithms" "$DIST/"
 rm -f "$DIST/diagnose/README.md"
 cp "$ROOT/data/topics.json" \
    "$ROOT/data/dependencies.json" \
@@ -36,6 +38,8 @@ cp "$ROOT/data/topics.json" \
    "$ROOT/data/id-aliases.json" \
    "$ROOT/data/tutorial-index.json" \
    "$ROOT/data/tutorial-map.json" \
+   "$ROOT/data/vocab-stories.json" \
+   "$ROOT/data/algorithms-top10.json" \
    "$DIST/data/"
 cp -a "$ROOT/data/tutorials" "$DIST/data/"
 

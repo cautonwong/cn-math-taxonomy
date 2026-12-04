@@ -69,4 +69,25 @@ test('核心页面导航均包含精讲独立板块入口', () => {
   }
 });
 
+test('vocab-stories.json 包含完整情景词库且所有页面导航含词境入口', () => {
+  const v = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/vocab-stories.json'), 'utf8'));
+  assert.ok(v.totalStories >= 40);
+  assert.ok(v.totalWords >= 200);
+  for (const rel of ['index.html', 'explore/index.html', 'diagnose/index.html', 'learn/index.html', 'vocab/index.html', 'algorithms/index.html', 'children/index.html']) {
+    const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    assert.match(html, /词境/, rel + ' 缺少词境入口');
+    assert.match(html, /算法/, rel + ' 缺少算法入口');
+  }
+});
+
+test('algorithms-top10.json 包含完整的 10 大算法', () => {
+  const a = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/algorithms-top10.json'), 'utf8'));
+  assert.equal(a.totalAlgorithms, 10);
+  assert.equal(a.algorithms.length, 10);
+  a.algorithms.forEach((item, i) => {
+    assert.equal(item.rank, i + 1);
+    assert.ok(item.code && item.feynmanQuote && item.dialogue.length >= 2);
+  });
+});
+
 console.log('\n' + passed + ' passed');

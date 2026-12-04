@@ -27,6 +27,8 @@ const REQUIRED = [
   './diagnose',
   './children',
   './learn',
+  './vocab',
+  './algorithms',
   './data/topics.json',
   './data/dependencies.json',
   './data/cn-curriculum-standards.json',
@@ -34,6 +36,8 @@ const REQUIRED = [
   './data/id-aliases.json',
   './data/tutorial-index.json',
   './data/tutorial-map.json',
+  './data/vocab-stories.json',
+  './data/algorithms-top10.json',
   './data/tutorials'
 ];
 const FAKE_TOKEN = 'test-token-not-for-live';
