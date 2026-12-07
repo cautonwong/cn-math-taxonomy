@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "source": "HKUDS/Game-Anything",
+  "license": "MIT",
+  "total": 16,
+  "games": [
+    {
+      "id": "bridge",
+      "titleZh": "桁架工程师",
+      "titleEn": "Truss Me!",
+      "subject": "物理 / 力学",
+      "color": "#2563eb",
+      "goalZh": "平面桁架静力平衡、拉压杆件与欧拉屈曲",
+      "tagline": "Build a truss bridge from a handful of parts, then send the truck and watch every member show its pull or push.",
+      "minutes": 8,
+      "playPath": "play/bridge/index.html"
+    },
+    {
+      "id": "circuits",
+      "titleZh": "点亮小镇",
+      "titleEn": "Light the Town",
+      "subject": "物理 / 电路",
+      "color": "#0f766e",
+      "goalZh": "串并联电路、欧姆定律与保险丝选型",
+      "tagline": "Wire a night-time town so every shop lights up without blowing a fuse.",
+      "minutes": 8,
+      "playPath": "play/circuits/index.html"
+    },
+    {
+      "id": "ecology",
+      "titleZh": "十个冬天",
+      "titleEn": "Ten Winters",
+      "subject": "生物 / 生态",
+      "color": "#059669",
+      "goalZh": "捕食者-猎物动态、营养级 10% 定律与环境容纳量",
+      "tagline": "Keep a valley's wolves, deer and meadow alive for ten years.",
+      "minutes": 10,
+      "playPath": "play/ecology/index.html"
+    },
+    {
+      "id": "genetics",
+      "titleZh": "花开何色",
+      "titleEn": "What Will Bloom",
+      "subject": "生物 / 遗传",
+      "color": "#16a34a",
+      "goalZh": "孟德尔分离/自由组合定律、测交与连锁互换",
+      "tagline": "Breed greenhouse snapdragons across generations to deliver each customer's exact flower before the deadline.",
+      "minutes": 8,
+      "playPath": "play/genetics/index.html"
+    },
+    {
+      "id": "glider",
+      "titleZh": "滑翔归航",
+      "titleEn": "Glide Home",
+      "subject": "物理 / 航空",
+      "color": "#0284c7",
+      "goalZh": "热气流盘升与滑翔机最佳飞行速度",
+      "tagline": "",
+      "minutes": 8,
+      "playPath": "play/glider/index.html"
+    },
+    {
+      "id": "hanzi",
+      "titleZh": "拆字成篇",
+      "titleEn": "Piece by Piece",
+      "subject": "语文 / 汉字",
+      "color": "#d97706",
+      "goalZh": "汉字形旁声旁结构与六书（象形/会意/形声）",
+      "tagline": "Run a calligraphy stall on an old market street: snap a meaning part onto a sound part, brush the character, stamp it, before the queue walks off.",
+      "minutes": 8,
+      "playPath": "play/hanzi/index.html"
+    },
+    {
+      "id": "harmony",
+      "titleZh": "街头乐队",
+      "titleEn": "Street Band",
+      "subject": "音乐 / 乐理",
+      "color": "#7c3aed",
+      "goalZh": "主/下属/属功能与和声进行",
+      "tagline": "Keep the street band going: pick the chord that lands on the downbeat.",
+      "minutes": 8,
+      "playPath": "play/harmony/index.html"
+    },
+    {
+      "id": "monetary",
+      "titleZh": "央行十二月",
+      "titleEn": "Twelve Months at the Bank",
+      "subject": "经济 / 金融",
+      "color": "#b45309",
+      "goalZh": "利率规则、通胀缺口与菲利普斯曲线",
+      "tagline": "Chair the central bank for twelve meetings: your words move markets today, your rates reach the street months later.",
+      "minutes": 8,
+      "playPath": "play/monetary/index.html"
+    },
+    {
+      "id": "objection",
+      "titleZh": "异议！",
+      "titleEn": "异议！",
+      "subject": "法学 / 逻辑",
+      "color": "#dc2626",
+      "goalZh": "法庭证据规则与逻辑举证",
+      "tagline": "",
+      "minutes": 10,
+      "playPath": "play/objection/index.html"
+    },
+    {
+      "id": "orbit",
+      "titleZh": "星际快递员",
+      "titleEn": "Space Courier",
+      "subject": "物理 / 天文",
+      "color": "#4f46e5",
+      "goalZh": "开普勒轨道力学与霍曼变轨",
+      "tagline": "Haul cargo between stations on a thimble of fuel: plan each burn and watch the ellipse play out.",
+      "minutes": 8,
+      "playPath": "play/orbit/index.html"
+    },
+    {
+      "id": "pharma",
+      "titleZh": "陈阿姨的药盒",
+      "titleEn": "Auntie Chen's Pills",
+      "subject": "医学 / 药理",
+      "color": "#e11d48",
+      "goalZh": "药物半衰期、稳态浓度与负荷剂量",
+      "tagline": "Keep four clay patients inside their drug window through a 24-hour ward shift.",
+      "minutes": 8,
+      "playPath": "play/pharma/index.html"
+    },
+    {
+      "id": "reaction",
+      "titleZh": "一个原子不能少",
+      "titleEn": "Not One Atom",
+      "subject": "化学 / 计量",
+      "color": "#0d9488",
+      "goalZh": "化学方程式配平、限量反应物与产率",
+      "tagline": "Fill every order with exact amounts before the rent is due.",
+      "minutes": 8,
+      "playPath": "play/reaction/index.html"
+    },
+    {
+      "id": "sorter",
+      "titleZh": "大 O 仓库",
+      "titleEn": "Big-O Warehouse",
+      "subject": "计算机 / 算法",
+      "color": "#6d28d9",
+      "goalZh": "排序与二分查找比较次数、O(n log n) 下界",
+      "tagline": "A warehouse-robot deckbuilder: every crate weighing drains the battery, so pick the sorting algorithm that suits each truck.",
+      "minutes": 8,
+      "playPath": "play/sorter/index.html"
+    },
+    {
+      "id": "traffic",
+      "titleZh": "绿波通行",
+      "titleEn": "Green Wave",
+      "subject": "工程 / 控制",
+      "color": "#0891b2",
+      "goalZh": "交通信号配时、饱和流量与相位差优化",
+      "tagline": "Time the lights of a growing miniature town through rush hour without gridlock.",
+      "minutes": 8,
+      "playPath": "play/traffic/index.html"
+    },
+    {
+      "id": "triage",
+      "titleZh": "下一位是谁",
+      "titleEn": "Who's Next",
+      "subject": "医学 / 决策",
+      "color": "#be123c",
+      "goalZh": "急诊五级分诊算法（ESI）与临床优先级",
+      "tagline": "Clip each walk-in's ESI band before someone in the waiting room crashes.",
+      "minutes": 7,
+      "playPath": "play/triage/index.html"
+    },
+    {
+      "id": "weather",
+      "titleZh": "明日天色",
+      "titleEn": "Tomorrow's Sky",
+      "subject": "地理 / 气象",
+      "color": "#0369a1",
+      "goalZh": "锋面过境、气压趋势、云属与辐射雾预报",
+      "tagline": "Be the valley town's forecaster: read today's sky, hoist tomorrow's flag, live with the result.",
+      "minutes": 9,
+      "playPath": "play/weather/index.html"
+    }
+  ]
+}

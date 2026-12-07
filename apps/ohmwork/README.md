@@ -1,0 +1,50 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/cover-zh-dark.png">
+  <img alt="Ohmwork：动手拨一拨，电路就看懂了。右边是课里能拖着转的立体 Arduino Uno" src="docs/images/cover-zh-light.png">
+</picture>
+
+交互式电子电路课：每个概念配一个能拖、能调的小实验。57 节课，从欧姆定律讲到射频和 PCB 设计，最后拆三块真实的开源开发板。不用注册，手机上也能学。
+
+**[开始学 →](https://ohmwork.linjiejim.com)** · [English](README.en.md)
+
+- **能拖的实验**：改一个参数，算式、曲线、波形一起变
+- **一分钟动画讲解**，每节课配几道小题
+- **立体视图**：天线方向图、电磁波、整块开发板，拖着转
+- **随手查**：12 个计算器、符号速查、术语表
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/demo-zh-dark.gif">
+    <img alt="用正弦波拼出方波：谐波滑块从 1 拖到 25，合成波形一步步逼近方波，频谱里的柱子一根根亮起来" src="docs/images/demo-zh-light.gif" width="600">
+  </picture>
+</p>
+
+## 课程大纲
+
+五个阶段、13 章、57 节课，点章节名直接打开：
+
+| 阶段 | 讲什么 | 章节 |
+| --- | --- | --- |
+| **电路基础** | 电是什么，电路怎么算，常见元件怎么用 | [电的基础](https://ohmwork.linjiejim.com/learn/basics) · [基本元件](https://ohmwork.linjiejim.com/learn/components) · [交流与信号](https://ohmwork.linjiejim.com/learn/ac-signals) |
+| **半导体与模拟电路** | 开关、放大、稳压 | [半导体器件](https://ohmwork.linjiejim.com/learn/semiconductors) · [模拟电路](https://ohmwork.linjiejim.com/learn/analog) · [电源](https://ohmwork.linjiejim.com/learn/power) |
+| **数字、单片机与传感器** | 从 0 和 1 到一个能感知世界的系统 | [数字电路](https://ohmwork.linjiejim.com/learn/digital) · [单片机与通信接口](https://ohmwork.linjiejim.com/learn/mcu) · [传感器](https://ohmwork.linjiejim.com/learn/sensors) |
+| **无线与设计实战** | 射频入门，再画原理图、做板子 | [射频与无线](https://ohmwork.linjiejim.com/learn/rf) · [读懂原理图](https://ohmwork.linjiejim.com/learn/schematics) · [电路与 PCB 设计](https://ohmwork.linjiejim.com/learn/design) |
+| **拆板子** | 真实的开源开发板，按功能一块一块读 | [Arduino Uno](https://ohmwork.linjiejim.com/learn/boards/arduino-uno) · [Raspberry Pi Pico](https://ohmwork.linjiejim.com/learn/boards/raspberry-pi-pico) · [ESP32-DevKitC](https://ohmwork.linjiejim.com/learn/boards/esp32-devkitc) |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-zh-dark.png">
+  <img alt="Ohmwork 首页：左边侧栏按阶段列出全部章节和学习进度，右边是标语和欧姆定律实验台" src="docs/images/home-zh-light.png">
+</picture>
+
+## 本地运行
+
+```bash
+npm install
+npm run dev    # http://localhost:5273
+```
+
+[开发文档](docs/DEVELOPMENT.md) · [课程编写规范](docs/AUTHORING.md) · [设计](docs/DESIGN.md)
+
+## 许可
+
+[MIT](LICENSE)。拆板子里改绘自厂家设计的部分沿用原来的许可，写在各课末尾的「图从哪来」。

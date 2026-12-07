@@ -113,4 +113,18 @@ test('互动实验室板块与 Docker 本地部署文件齐全', () => {
   }
 });
 
+test('Ohmwork 源码与 Game-Anything 16 款静态游戏已正确合入', () => {
+  assert.ok(fs.existsSync(path.join(ROOT, 'apps/ohmwork/package.json')));
+  assert.ok(fs.existsSync(path.join(ROOT, 'apps/ohmwork/vite.config.ts')));
+  assert.ok(fs.existsSync(path.join(ROOT, 'circuits/index.html')));
+  const cat = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/games-catalog.json'), 'utf8'));
+  assert.equal(cat.total, 16);
+  cat.games.forEach((g) => {
+    assert.ok(fs.existsSync(path.join(ROOT, 'games', g.playPath)), '缺少游戏入口: ' + g.playPath);
+  });
+  const df = fs.readFileSync(path.join(ROOT, 'Dockerfile'), 'utf8');
+  assert.match(df, /ohmwork-builder/);
+  assert.match(df, /COPY games/);
+});
+
 console.log('\n' + passed + ' passed');

@@ -217,6 +217,12 @@
     html.push('<button type="button" id="mobile-toc-toggle" class="reader-btn secondary mobile-toc-btn">' + (state.sideOpen ? '收起目录' : '展开目录') + '</button>');
     html.push('</div>');
 
+    if (pack.packId === 'advanced/elec_control') {
+      html.push('<div class="reader-context-banner" style="background:#f0fdfa;border-color:#99f6e4;color:#115e59">');
+      html.push('<span>配套交互实验：想亲手拖动电阻/电容/运放/波形滑块看实时曲线？</span>');
+      html.push('<a class="reader-btn" href="../circuits/">打开 57 节 Ohmwork 实时电路实验 →</a></div>');
+    }
+
     if (params.fromTopic) {
       var fromLabel = params.from === 'diagnose' ? '自适应诊断薄弱点' : '知识图谱节点';
       html.push('<div class="reader-context-banner">');

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交互式电子电路实验（Ohmwork） · 中小学·高中知识图谱</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  body { background: #f6f8fa; color: #0f172a; }
+  .wrap { max-width: 760px; margin: 48px auto; padding: 28px 30px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; }
+  h1 { margin: 0 0 10px; font-size: 24px; color: #0f766e; }
+  p { line-height: 1.7; color: #334155; }
+  pre { background: #0f172a; color: #5eead4; padding: 12px 16px; border-radius: 10px; overflow-x: auto; font-size: 13.5px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .btn-go { background: #0f766e; color: #fff; padding: 9px 18px; border-radius: 9px; text-decoration: none; font-weight: 600; font-size: 14px; }
+  .btn-go.sec { background: #fff; color: #0f766e; border: 1px solid #0f766e; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>交互式电子电路实验（Ohmwork · 57 节实时仿真课）</h1>
+  <p>本板块完整集成了开源项目 <strong><a href="https://github.com/linjiejim/ohmwork" target="_blank" rel="noopener">linjiejim/ohmwork</a></strong>（MIT License），源码位于仓库 <code>apps/ohmwork/</code>。使用 Docker 本地部署时，镜像构建阶段会自动编译 <code>apps/ohmwork</code> 并直接挂载在本路径 <code>/circuits/</code> 下：</p>
+  <pre>docker compose up -d --build
+# 随后访问 http://localhost:8080/circuits/</pre>
+  <div class="btns">
+    <a class="btn-go" href="https://ohmwork.linjiejim.com/" target="_blank" rel="noopener">直接访问 Ohmwork 在线版 ↗</a>
+    <a class="btn-go sec" href="../learn/?pack=advanced/elec_control">看配套《电子电路与自动控制》费曼精讲 →</a>
+    <a class="btn-go sec" href="../">返回主站首页</a>
+  </div>
+</div>
+</body>
+</html>

@@ -30,6 +30,8 @@ const REQUIRED = [
   './vocab',
   './algorithms',
   './labs',
+  './circuits',
+  './games',
   './data/topics.json',
   './data/dependencies.json',
   './data/cn-curriculum-standards.json',
@@ -41,6 +43,7 @@ const REQUIRED = [
   './data/algorithms-top10.json',
   './data/oxford-3000.json',
   './data/oxford-dialogues.json',
+  './data/games-catalog.json',
   './data/tutorials'
 ];
 const FAKE_TOKEN = 'test-token-not-for-live';

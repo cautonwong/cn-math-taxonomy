@@ -665,3 +665,7 @@ PORT=3000 docker compose up -d --build
 # 浏览器访问
 # http://localhost:8080/
 ```
+
+### 集成开源项目致谢（MIT License）
+- **交互式电子电路实验（`/circuits/`，`apps/ohmwork/`）**：集成自 [linjiejim/ohmwork](https://github.com/linjiejim/ohmwork)（MIT License），Docker 构建阶段自动编译 57 节实时可拖动电路仿真课程、12 个电子计算器与开发板 3D 拆解。
+- **知识小游戏馆（`/games/`，`games/play/`）**：集成自 [HKUDS/Game-Anything](https://github.com/HKUDS/Game-Anything)（MIT License），内置 16 款覆盖电路、排序、化学、遗传、力学、汉字、气象等学科的纯静态 HTML5 游戏。
