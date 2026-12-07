@@ -2,13 +2,15 @@
   "version": "1.0.0",
   "target_repo": "https://github.com/cautonwong/cn-math-taxonomy",
   "target_branch": "feat/feynman-learn",
-  "updated_at": "2026-12-07T00:42:00-08:00",
+  "updated_at": "2026-12-07T03:52:30-08:00",
   "tasks": [
     {
       "id": "P1.1",
       "phase": "Phase 1: 工程底座与主站融合",
       "title": "本地化 vendoring jim-learn 依赖并验证离线可复现构建",
-      "status": "pending"
+      "status": "completed",
+      "completed_at": "2026-12-07T03:52:30-08:00",
+      "summary": "Vendored jim-learn-0.2.4.tgz (171 KB, SHA-512 verified) into apps/ohmwork/vendor/, updated package.json/package-lock.json and Dockerfile COPY stage; verified Node 22.22.2 tsc --noEmit, Vite build (2800 modules), and Vitest (13 files / 402 tests passed)."
     },
     {
       "id": "P1.2",

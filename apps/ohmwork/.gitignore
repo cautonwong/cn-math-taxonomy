@@ -7,3 +7,6 @@ dist
 .claude/worktrees/
 # npm run dev:account (jim-learn's local account service)
 .account.sqlite*
+
+# Keep vendored tarballs tracked for offline builds
+!vendor/*.tgz

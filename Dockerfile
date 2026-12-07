@@ -5,6 +5,7 @@ FROM node:22-alpine AS ohmwork-builder
 
 WORKDIR /build/ohmwork
 COPY apps/ohmwork/package.json apps/ohmwork/package-lock.json ./
+COPY apps/ohmwork/vendor ./vendor
 RUN npm ci --no-audit --no-fund
 COPY apps/ohmwork/ ./
 ENV VITE_BASE=/circuits/
