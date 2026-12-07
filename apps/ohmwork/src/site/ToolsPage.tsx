@@ -6,6 +6,7 @@ import { LESSONS, lessonPath, lessonText } from "@/curriculum/curriculum"
 import { useCopy, useLocale, useLocalePath } from "@/i18n/react"
 import { fixed, formatSI, parseSI, sig, Tex, useKeptState } from "jim-learn/kit/lab"
 import { nearestE, parallel } from "@/lab"
+import { matchStandardValue, recommendResistorPackage } from "@/lib/standard-parts"
 import { cn } from "@/lib/utils"
 import { TOOL_GROUPS, TOOLS, toolGroupLabel, toolPath, toolText, type ToolMeta } from "@/site/tools"
 import { ColorCodeLab } from "@/widgets/components/ColorCodeLab"
@@ -74,7 +75,7 @@ const COPY = {
         {a}，{b}
       </>
     ),
-    ohm: { findI: "求电流", findV: "求电压", findR: "求电阻", voltage: "电压", current: "电流", resistance: "电阻", power: "功率" },
+    ohm: { findI: "求电流", findV: "求电压", findR: "求电阻", voltage: "电压", current: "电流", resistance: "电阻", power: "功率", pkg: "推荐封装与余量", stdMatch: "标准阻值（E24 / E96）" },
     led: {
       supply: "电源电压",
       vf: "LED 压降 Vf",
@@ -84,6 +85,8 @@ const COPY = {
       standard: "选用标准值（E24）",
       actual: "实际电流",
       dissipation: "电阻功耗",
+      e96: "精密标准值（E96 1%）",
+      pkg: "推荐封装与余量",
     },
     divider: {
       findOut: "求输出",
@@ -99,13 +102,17 @@ const COPY = {
       r1Exact: "R1 计算值",
       r1Standard: "R1 选用标准值（E24）",
       actual: "实际输出",
+      r1E96: "R1 精密标准值（E96 1%）",
+      actualE96: "实际输出（E96）",
+      pkg: "分压总功耗 / 推荐封装",
     },
-    rc: { resistance: "电阻", capacitance: "电容", tau: "时间常数 τ", full: "基本充满（5τ）", cutoff: "截止频率" },
+    rc: { findFc: "求截止频率", pickR: "反推电阻 R", resistance: "电阻", capacitance: "电容", targetFc: "目标截止频率 fc", tau: "时间常数 τ", full: "基本充满（5τ）", cutoff: "截止频率", rExact: "R 计算值", rStd: "标准阻值（E24 / E96）", actualFcE96: "选用 E96 实际截止频率" },
     lc: { inductance: "电感", capacitance: "电容", f0: "谐振频率", z0: "特性阻抗" },
     seriesParallel: {
       formula: (parallel: React.ReactNode) => <>串联相加；并联 {parallel}</>,
       series: "串联",
       parallel: "并联",
+      parallelStd: "并联最接近单电阻（E24 / E96）",
     },
     battery: {
       formula: "时间 = 容量 / 平均电流",
@@ -158,7 +165,7 @@ const COPY = {
         {a}, {b}
       </>
     ),
-    ohm: { findI: "Find I", findV: "Find V", findR: "Find R", voltage: "Voltage", current: "Current", resistance: "Resistance", power: "Power" },
+    ohm: { findI: "Find I", findV: "Find V", findR: "Find R", voltage: "Voltage", current: "Current", resistance: "Resistance", power: "Power", pkg: "Recommended package", stdMatch: "Standard (E24 / E96)" },
     led: {
       supply: "Supply voltage",
       vf: "LED drop Vf",
@@ -168,6 +175,8 @@ const COPY = {
       standard: "Standard value (E24)",
       actual: "Actual current",
       dissipation: "Resistor power",
+      e96: "Precision standard (E96 1%)",
+      pkg: "Recommended package",
     },
     divider: {
       findOut: "Find output",
@@ -183,13 +192,17 @@ const COPY = {
       r1Exact: "R1, calculated",
       r1Standard: "R1, standard (E24)",
       actual: "Actual output",
+      r1E96: "R1, precision (E96 1%)",
+      actualE96: "Actual output (E96)",
+      pkg: "Total power / package",
     },
-    rc: { resistance: "Resistance", capacitance: "Capacitance", tau: "Time constant τ", full: "Nearly full (5τ)", cutoff: "Cutoff frequency" },
+    rc: { findFc: "Find cutoff", pickR: "Pick R for fc", resistance: "Resistance", capacitance: "Capacitance", targetFc: "Target cutoff fc", tau: "Time constant τ", full: "Nearly full (5τ)", cutoff: "Cutoff frequency", rExact: "R, calculated", rStd: "Standard (E24 / E96)", actualFcE96: "Actual fc with E96" },
     lc: { inductance: "Inductance", capacitance: "Capacitance", f0: "Resonant frequency", z0: "Impedance Z₀" },
     seriesParallel: {
       formula: (parallel: React.ReactNode) => <>In series they add; in parallel {parallel}</>,
       series: "Series",
       parallel: "Parallel",
+      parallelStd: "Nearest single resistor (E24 / E96)",
     },
     battery: {
       formula: "Time = capacity / average current",
@@ -230,7 +243,7 @@ const COPY = {
 type Words = typeof COPY.zh
 
 /** The calculators, by tool id (see tools.ts for names and order), in the page's language. */
-function makeCalcs(t: Words): Record<string, CalcDef> {
+function makeCalcs(t: Words, locale: "zh" | "en"): Record<string, CalcDef> {
   return {
     ohm: {
       formula: t.pair(<Tex>{"I = V/R"}</Tex>, <Tex>{"P = VI"}</Tex>),
@@ -242,10 +255,14 @@ function makeCalcs(t: Words): Record<string, CalcDef> {
             { key: "v", label: t.ohm.voltage, initial: "5" },
             { key: "r", label: t.ohm.resistance, initial: "1k" },
           ],
-          compute: ({ v, r }) => [
-            { label: t.ohm.current, value: formatSI(v / r, "A") },
-            { label: t.ohm.power, value: formatSI((v * v) / r, "W") },
-          ],
+          compute: ({ v, r }) => {
+            const p = (v * v) / r
+            return [
+              { label: t.ohm.current, value: formatSI(v / r, "A") },
+              { label: t.ohm.power, value: formatSI(p, "W") },
+              { label: t.ohm.pkg, value: recommendResistorPackage(p, locale) },
+            ]
+          },
         },
         {
           id: "v",
@@ -254,10 +271,14 @@ function makeCalcs(t: Words): Record<string, CalcDef> {
             { key: "i", label: t.ohm.current, initial: "20m" },
             { key: "r", label: t.ohm.resistance, initial: "150" },
           ],
-          compute: ({ i, r }) => [
-            { label: t.ohm.voltage, value: formatSI(i * r, "V") },
-            { label: t.ohm.power, value: formatSI(i * i * r, "W") },
-          ],
+          compute: ({ i, r }) => {
+            const p = i * i * r
+            return [
+              { label: t.ohm.voltage, value: formatSI(i * r, "V") },
+              { label: t.ohm.power, value: formatSI(p, "W") },
+              { label: t.ohm.pkg, value: recommendResistorPackage(p, locale) },
+            ]
+          },
         },
         {
           id: "r",
@@ -266,10 +287,18 @@ function makeCalcs(t: Words): Record<string, CalcDef> {
             { key: "v", label: t.ohm.voltage, initial: "3.3" },
             { key: "i", label: t.ohm.current, initial: "1m" },
           ],
-          compute: ({ v, i }) => [
-            { label: t.ohm.resistance, value: formatSI(v / i, "Ω") },
-            { label: t.ohm.power, value: formatSI(v * i, "W") },
-          ],
+          compute: ({ v, i }) => {
+            const r = v / i
+            const p = v * i
+            const e24 = matchStandardValue(r, "E24")
+            const e96 = matchStandardValue(r, "E96")
+            return [
+              { label: t.ohm.resistance, value: formatSI(r, "Ω") },
+              { label: t.ohm.stdMatch, value: `${formatSI(e24.value, "Ω")} (${e24.errorLabel}) / ${formatSI(e96.value, "Ω")} (${e96.errorLabel})` },
+              { label: t.ohm.power, value: formatSI(p, "W") },
+              { label: t.ohm.pkg, value: recommendResistorPackage(p, locale) },
+            ]
+          },
         },
       ],
     },
@@ -288,12 +317,16 @@ function makeCalcs(t: Words): Record<string, CalcDef> {
             if (vs <= vf) return t.led.tooLow
             const exact = (vs - vf) / i
             const std = ceilE24(exact)
+            const e96 = matchStandardValue(exact, "E96")
             const actual = (vs - vf) / std
+            const power = actual * actual * std
             return [
               { label: t.led.exact, value: formatSI(exact, "Ω") },
               { label: t.led.standard, value: formatSI(std, "Ω") },
+              { label: t.led.e96, value: `${formatSI(e96.value, "Ω")} (${e96.errorLabel})` },
               { label: t.led.actual, value: formatSI(actual, "A") },
-              { label: t.led.dissipation, value: formatSI(actual * actual * std, "W") },
+              { label: t.led.dissipation, value: formatSI(power, "W") },
+              { label: t.led.pkg, value: recommendResistorPackage(power, locale) },
             ]
           },
         },
@@ -310,11 +343,15 @@ function makeCalcs(t: Words): Record<string, CalcDef> {
             { key: "r1", label: t.divider.r1, initial: "30k" },
             { key: "r2", label: t.divider.r2, initial: "10k" },
           ],
-          compute: ({ vin, r1, r2 }) => [
-            { label: t.divider.out, value: formatSI((vin * r2) / (r1 + r2), "V") },
-            { label: t.divider.current, value: formatSI(vin / (r1 + r2), "A") },
-            { label: t.divider.zout, value: formatSI(parallel(r1, r2), "Ω") },
-          ],
+          compute: ({ vin, r1, r2 }) => {
+            const pTotal = (vin * vin) / (r1 + r2)
+            return [
+              { label: t.divider.out, value: formatSI((vin * r2) / (r1 + r2), "V") },
+              { label: t.divider.current, value: formatSI(vin / (r1 + r2), "A") },
+              { label: t.divider.zout, value: formatSI(parallel(r1, r2), "Ω") },
+              { label: t.divider.pkg, value: `${formatSI(pTotal, "W")} · ${recommendResistorPackage(pTotal, locale)}` },
+            ]
+          },
         },
         {
           id: "pick",
@@ -328,10 +365,13 @@ function makeCalcs(t: Words): Record<string, CalcDef> {
             if (vout >= vin) return t.divider.cantStepUp
             const exact = r2 * (vin / vout - 1)
             const std = nearestE(exact, "E24")
+            const e96 = matchStandardValue(exact, "E96")
             return [
               { label: t.divider.r1Exact, value: formatSI(exact, "Ω") },
               { label: t.divider.r1Standard, value: formatSI(std, "Ω") },
               { label: t.divider.actual, value: formatSI((vin * r2) / (std + r2), "V") },
+              { label: t.divider.r1E96, value: `${formatSI(e96.value, "Ω")} (${e96.errorLabel})` },
+              { label: t.divider.actualE96, value: formatSI((vin * r2) / (e96.value + r2), "V") },
             ]
           },
         },
@@ -342,7 +382,7 @@ function makeCalcs(t: Words): Record<string, CalcDef> {
       variants: [
         {
           id: "rc",
-          label: "",
+          label: t.rc.findFc,
           inputs: [
             { key: "r", label: t.rc.resistance, initial: "10k" },
             { key: "c", label: t.rc.capacitance, initial: "100n" },
@@ -352,6 +392,25 @@ function makeCalcs(t: Words): Record<string, CalcDef> {
             { label: t.rc.full, value: formatSI(5 * r * c, "s") },
             { label: t.rc.cutoff, value: formatSI(1 / (2 * Math.PI * r * c), "Hz") },
           ],
+        },
+        {
+          id: "pick-r",
+          label: t.rc.pickR,
+          inputs: [
+            { key: "fc", label: t.rc.targetFc, initial: "1k" },
+            { key: "c", label: t.rc.capacitance, initial: "100n" },
+          ],
+          compute: ({ fc, c }) => {
+            const exact = 1 / (2 * Math.PI * fc * c)
+            const e24 = matchStandardValue(exact, "E24")
+            const e96 = matchStandardValue(exact, "E96")
+            const actualFc = 1 / (2 * Math.PI * e96.value * c)
+            return [
+              { label: t.rc.rExact, value: formatSI(exact, "Ω") },
+              { label: t.rc.rStd, value: `${formatSI(e24.value, "Ω")} (${e24.errorLabel}) / ${formatSI(e96.value, "Ω")} (${e96.errorLabel})` },
+              { label: t.rc.actualFcE96, value: formatSI(actualFc, "Hz") },
+            ]
+          },
         },
       ],
     },
@@ -382,10 +441,16 @@ function makeCalcs(t: Words): Record<string, CalcDef> {
             { key: "r1", label: "R1", initial: "10k" },
             { key: "r2", label: "R2", initial: "4.7k" },
           ],
-          compute: ({ r1, r2 }) => [
-            { label: t.seriesParallel.series, value: formatSI(r1 + r2, "Ω") },
-            { label: t.seriesParallel.parallel, value: formatSI(parallel(r1, r2), "Ω") },
-          ],
+          compute: ({ r1, r2 }) => {
+            const rp = parallel(r1, r2)
+            const e24 = matchStandardValue(rp, "E24")
+            const e96 = matchStandardValue(rp, "E96")
+            return [
+              { label: t.seriesParallel.series, value: formatSI(r1 + r2, "Ω") },
+              { label: t.seriesParallel.parallel, value: formatSI(rp, "Ω") },
+              { label: t.seriesParallel.parallelStd, value: `${formatSI(e24.value, "Ω")} (${e24.errorLabel}) / ${formatSI(e96.value, "Ω")} (${e96.errorLabel})` },
+            ]
+          },
         },
       ],
     },
@@ -507,7 +572,7 @@ function makeCalcs(t: Words): Record<string, CalcDef> {
   }
 }
 
-const CALCS = { zh: makeCalcs(COPY.zh), en: makeCalcs(COPY.en) }
+const CALCS = { zh: makeCalcs(COPY.zh, "zh"), en: makeCalcs(COPY.en, "en") }
 
 /** Tools that are a lesson widget rather than a calculator. They take a key to keep their state under. */
 const WIDGETS: Record<string, React.ComponentType<{ keepAs?: string }>> = {
