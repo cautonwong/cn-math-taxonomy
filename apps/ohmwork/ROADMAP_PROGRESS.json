@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "target_repo": "https://github.com/cautonwong/cn-math-taxonomy",
   "target_branch": "feat/feynman-learn",
-  "updated_at": "2026-12-07T07:48:25-08:00",
+  "updated_at": "2026-12-07T11:32:55-08:00",
   "tasks": [
     {
       "id": "P1.1",
@@ -24,7 +24,9 @@
       "id": "P1.3",
       "phase": "Phase 1: 工程底座与主站融合",
       "title": "升级 ToolsPage 12 个电子计算器，新增 E24/E96 标准阻容自动匹配与误差/功率余量提示",
-      "status": "pending"
+      "status": "completed",
+      "completed_at": "2026-12-07T11:32:55-08:00",
+      "summary": "Created src/lib/standard-parts.ts (full E24/E96 series matcher + 2x thermal derating resistor package recommender) and upgraded ToolsPage.tsx calculators (ohm, led, divider, series-parallel, rc with new pick-R mode) with E24/E96 error percentages and SMD/axial power recommendations; added standard-parts.test.ts and verified typecheck, tools/design tests, and Vite build."
     },
     {
       "id": "P1.4",
