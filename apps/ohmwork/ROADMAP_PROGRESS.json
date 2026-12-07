@@ -1,0 +1,92 @@
+{
+  "version": "1.0.0",
+  "target_repo": "https://github.com/cautonwong/cn-math-taxonomy",
+  "target_branch": "feat/feynman-learn",
+  "updated_at": "2026-12-07T00:42:00-08:00",
+  "tasks": [
+    {
+      "id": "P1.1",
+      "phase": "Phase 1: 工程底座与主站融合",
+      "title": "本地化 vendoring jim-learn 依赖并验证离线可复现构建",
+      "status": "pending"
+    },
+    {
+      "id": "P1.2",
+      "phase": "Phase 1: 工程底座与主站融合",
+      "title": "Shell 顶栏接入主站导航并建立 Ohmwork 课程与主站知识图谱双向联动及进度同步",
+      "status": "pending"
+    },
+    {
+      "id": "P1.3",
+      "phase": "Phase 1: 工程底座与主站融合",
+      "title": "升级 ToolsPage 12 个电子计算器，新增 E24/E96 标准阻容自动匹配与误差/功率余量提示",
+      "status": "pending"
+    },
+    {
+      "id": "P1.4",
+      "phase": "Phase 1: 工程底座与主站融合",
+      "title": "优化 src/films 音视频资源与 Three.js 路由级按需懒加载，压缩首屏与镜像体积",
+      "status": "pending"
+    },
+    {
+      "id": "P2.1",
+      "phase": "Phase 2: 电路实验室核心能力跃迁",
+      "title": "实现前端轻量 MNA（改进节点分析）直流/交流电路求解内核及单元测试",
+      "status": "pending"
+    },
+    {
+      "id": "P2.2",
+      "phase": "Phase 2: 电路实验室核心能力跃迁",
+      "title": "新增 /sandbox 自由电路沙盒（拖放元件连线、虚拟万用表表笔、双通道示波器波形）",
+      "status": "pending"
+    },
+    {
+      "id": "P2.3",
+      "phase": "Phase 2: 电路实验室核心能力跃迁",
+      "title": "为关键电路课程加入真实器件模式/故障注入开关与章末修板子排障互动题",
+      "status": "pending"
+    },
+    {
+      "id": "P2.4",
+      "phase": "Phase 2: 电路实验室核心能力跃迁",
+      "title": "增补 STM32 最小系统与工业接口（RS-485/CAN/隔离电源与 TVS/ADC 抗混叠）专题课",
+      "status": "pending"
+    },
+    {
+      "id": "P3.1",
+      "phase": "Phase 3: 多学科交互实验扩编",
+      "title": "物理交互模块（力学受力与碰撞、简谐振动、光学折射成像、电磁感应）及主站图谱联动",
+      "status": "pending"
+    },
+    {
+      "id": "P3.2",
+      "phase": "Phase 3: 多学科交互实验扩编",
+      "title": "数学交互模块（函数与导数积分、圆锥曲线、立体几何向量、概率统计分布）及主站图谱联动",
+      "status": "pending"
+    },
+    {
+      "id": "P3.3",
+      "phase": "Phase 3: 多学科交互实验扩编",
+      "title": "化学交互模块（元素周期表与轨道、3D 分子构型、酸碱滴定与化学平衡、电化学）及主站图谱联动",
+      "status": "pending"
+    },
+    {
+      "id": "P3.4",
+      "phase": "Phase 3: 多学科交互实验扩编",
+      "title": "生物交互模块（细胞跨膜运输、光合呼吸能量流、DNA 复制转录翻译、孟德尔遗传、生态种群）及主站图谱联动",
+      "status": "pending"
+    },
+    {
+      "id": "P3.5",
+      "phase": "Phase 3: 多学科交互实验扩编",
+      "title": "地理交互模块（3D 地球公转自转与太阳高度角、大气三圈环流、板块构造与等高线剖面、水循环洋流）及主站图谱联动",
+      "status": "pending"
+    },
+    {
+      "id": "P4.1",
+      "phase": "Phase 4: 全量回归验收与文档收官",
+      "title": "全量 typecheck/vitest/build 与主站 npm test 验收，更新 README 并标记收官",
+      "status": "pending"
+    }
+  ]
+}
