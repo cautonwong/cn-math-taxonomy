@@ -12,6 +12,29 @@
 
 **[→ 在线试用诊断（演示：配方法）](https://math.pansgo.com/diagnose/?target=cnm_221&demo=1)** · [首页](https://math.pansgo.com/) · [知识图谱](https://math.pansgo.com/explore/) · [诊断工具](https://math.pansgo.com/diagnose/) · [GitHub Pages 备份](https://xiaoyang111222.github.io/cn-math-taxonomy/)
 
+
+---
+
+## 快速导航：全站模块一览
+
+本分支（`feat/feynman-learn`）在原有中小学·高中 9 学科知识图谱与自适应前置诊断的基础上，扩展了**费曼精讲、词境微故事与牛津 3000、统治世界的十大算法、跨学科互动实验室、交互式电路仿真、知识小游戏馆**，并支持 **Docker 一键本地部署**与**《刘晓艳行动》离线联动**：
+
+| 路由 | 模块名称 | 核心内容与亮点 |
+| --- | --- | --- |
+| `/` | **站点首页** | 9 学科实时统计卡、年级入口、全站快捷导航与儿童智商测试入口 |
+| `/explore/` | **知识图谱** | 数学、语文、英语、物理、化学、生物、历史、地理、科学先修关系 DAG 局部图（支持 1–3 层或全祖先展开） |
+| `/diagnose/` | **自适应前置诊断** | 按知识点或整册筛查，答错自动沿先修边回溯小学/初中根因，输出学习路径图、JSON 报告与 1080×1920 分享图 |
+| `/learn/` | **费曼精讲** | 21 册跨学科视觉教材、342 个模块、3,280 课时、2,292 张原生视觉图解；526 个图谱知识点双向软链接 |
+| `/vocab/` | **情景词境 & 牛津 3000** | 50 篇中英双语微故事（274 高频词）+ 牛津 3000 词（2,972 词条）+ 10 主题 66 场景 553 轮情景对话；支持点击揭晓、语音朗读与一键导出 CSV 词书 |
+| `/algorithms/` | **统治世界的十大算法** | 排序、FFT、Dijkstra、RSA、SHA-256、因式分解、PageRank、PID、哈夫曼压缩、PRNG 精讲，内置可交互 SHA-256 雪崩与哈夫曼压缩实验台 |
+| `/labs/` | **跨学科互动实验室** | 数学参数滑块（正弦波与椭圆）、化学活页（铁生锈/电解水/3D 甲烷分子）、高阶思维 SOLO/Bloom/Marzano 与分段函数建模器 |
+| `/circuits/` | **交互式电子电路实验** | 集成开源项目 [Ohmwork](https://github.com/linjiejim/ohmwork)（MIT），含 57 节实时可拖拽电路仿真课、12 个电子计算器与开发板 3D 拆解 |
+| `/games/` | **知识小游戏馆** | 集成开源项目 [Game-Anything](https://github.com/HKUDS/Game-Anything)（MIT）16 款纯静态 HTML5 学科小游戏，内置《刘晓艳行动》本机挂载自动检测入口 |
+| `/children/` | **儿童智商测试** | 独立儿童认知推理测评入口 |
+| `/liuxiaoyan/` | **《刘晓艳行动》（可选离线挂载）** | 通过 Docker 本地只读卷挂载 [liuxiaoyan-action](https://github.com/gityuanbao/liuxiaoyan-action) Godot 4 WASM 闯关背词游戏，可导入 `/vocab/` 导出的自定义词书 |
+
+> 详细安装命令与分模块操作说明请直接跳至文末：**[部署指南（Docker / 本地开发 / Cloudflare Pages）](#部署指南)** 与 **[全站使用指南](#全站使用指南)**。
+
 ![首页：三步说明、实时统计和年级入口](screenshots/06-home.png)
 
 ![知识图谱：配方法附近的先修（向上 2 层，向下 1 层）](screenshots/07-explore-221.png)
@@ -627,17 +650,158 @@ python3 -m http.server 8000
 3. 用真实学生答题数据校准诊断题与先修强度。
 
 
-## 部署（Cloudflare Pages）
+## 部署指南
 
-生产站点：https://math.pansgo.com/ （Pages 项目 `cn-math-taxonomy`，备用 https://cn-math-taxonomy.pages.dev/）。
+本仓库支持三种部署方式：**Docker Compose 一键生产部署（推荐）**、**本地免 Docker 轻量预览与开发**、以及 **Cloudflare Pages 静态托管**。
 
-本仓库更新后，在本机执行一次即可重新发布静态页：
+### 方式一：Docker Compose 一键部署（推荐，全模块开箱即用）
+
+仓库内置两阶段构建 `Dockerfile`（`node:22-alpine` 编译 `apps/ohmwork` 电路仿真应用 → `nginx:1.27-alpine` 托管全部静态资源）、生产级 `nginx.conf`（Gzip 压缩、`sw.js` 禁缓存、`/circuits/` SPA 路由、`/liuxiaoyan/` COOP/COEP 响应头）与 `docker-compose.yml`。
+
+#### 1. 环境要求
+- Docker 20.10+ 与 Docker Compose v2（`docker compose version`）
+- 首次构建需联网拉取 `node:22-alpine`、`nginx:1.27-alpine` 及 `apps/ohmwork` 的 npm 依赖；构建完成后完全离线运行。
+
+#### 2. 克隆仓库并一键启动
 
 ```bash
+# 1) 克隆仓库并切换到功能分支
+git clone -b feat/feynman-learn https://github.com/cautonwong/cn-math-taxonomy.git
+cd cn-math-taxonomy
+
+# 2) 构建镜像并后台启动（默认监听本机 8080 端口）
+docker compose up -d --build
+```
+
+启动后在浏览器打开 `http://localhost:8080/` 即可访问全部模块：
+- 主站与图谱：`http://localhost:8080/`、`http://localhost:8080/explore/`、`http://localhost:8080/diagnose/`
+- 费曼精讲与词境：`http://localhost:8080/learn/`、`http://localhost:8080/vocab/`
+- 算法、实验、电路与游戏：`http://localhost:8080/algorithms/`、`http://localhost:8080/labs/`、`http://localhost:8080/circuits/`、`http://localhost:8080/games/`
+
+#### 3. 自定义监听端口
+
+```bash
+# 例如改用 3000 端口
+PORT=3000 docker compose up -d --build
+```
+
+#### 4. 可选：本机 Docker 离线挂载《刘晓艳行动》（`/liuxiaoyan/`）
+
+为尊重 [gityuanbao/liuxiaoyan-action](https://github.com/gityuanbao/liuxiaoyan-action) 的版权声明（All Rights Reserved）且避免 120 MB 的 Godot WASM 资源包撑爆本仓库，本仓库未拷贝其二进制文件，而是预置了 Nginx 路由（含 `Cross-Origin-Opener-Policy: same-origin` 与 `Cross-Origin-Embedder-Policy: credentialless` 响应头，支持 SharedArrayBuffer）及只读卷配置：
+
+```bash
+# 1) 在 cn-math-taxonomy 的同级目录克隆原项目
+cd ..
+git clone --depth 1 https://github.com/gityuanbao/liuxiaoyan-action.git
+cd cn-math-taxonomy
+
+# 2) 编辑 docker-compose.yml，取消末尾两行 volumes 注释：
+#    volumes:
+#      - ../liuxiaoyan-action/docs:/usr/share/nginx/html/liuxiaoyan:ro
+
+# 3) 重新启动容器（无需重新 build）
+docker compose up -d
+```
+
+重启后访问 `http://localhost:8080/liuxiaoyan/` 即可离线畅玩；同时 `/games/` 页面会自动探测本机挂载是否就绪，并将《刘晓艳行动》卡片切换为「直接启动本机版」。
+
+#### 5. 常用运维与排查命令
+
+```bash
+# 拉取最新代码并平滑重建
+git pull origin feat/feynman-learn
+docker compose up -d --build
+
+# 查看容器状态与 Nginx 访问/错误日志
+docker compose ps
+docker compose logs -f cn-math-taxonomy
+
+# 停止并移除容器
+docker compose down
+```
+
+**常见问题排查：**
+- **端口被占用**：启动时报 `Bind for 0.0.0.0:8080 failed`，请改用 `PORT=8888 docker compose up -d`。
+- **更新后页面仍显示旧版**：由于启用了 PWA Service Worker（`sw.js`），请使用 `Ctrl+Shift+R`（macOS 为 `Cmd+Shift+R`）硬刷新，或在浏览器开发者工具 `Application → Service Workers` 中点击 `Unregister`。
+- **`/liuxiaoyan/` 提示 SharedArrayBuffer 不可用**：请确认通过 `http://localhost:8080/liuxiaoyan/` 或 HTTPS 访问（浏览器安全策略要求 `localhost` 或 HTTPS 才允许启用 COOP/COEP 隔离）。
+
+---
+
+### 方式二：本地免 Docker 开发与预览
+
+如果只调试静态页面或数据脚本，无需安装 Docker，任意本地静态服务器即可运行：
+
+```bash
+# 1) 预览主站（除 /circuits/ 外的全部静态模块）
+python3 -m http.server 8080
+# 打开 http://localhost:8080/
+```
+
+如需本地开发或重新编译 `/circuits/`（Ohmwork React/Vite 应用）：
+
+```bash
+cd apps/ohmwork
+npm install
+npm run dev        # 本地热重载开发服务器
+npm run build      # 构建静态产物至 apps/ohmwork/dist/
+```
+
+#### 运行全量测试与数据校验
+
+仓库依赖 Node.js（18+）与 Python 3，提交变更前可运行完整校验套件：
+
+```bash
+# 运行全部前后端单测、知识图谱校验、费曼教材校验与题库验算
+npm test
+
+# 或按模块单独运行关键校验
+node tests/test_tutorials.js
+python3 scripts/validate_tutorials.py
+node tests/test_ci_workflow.js
+python3 scripts/validate.py
+```
+
+---
+
+### 方式三：Cloudflare Pages / 静态托管部署
+
+生产站点示例：https://math.pansgo.com/ （Pages 项目 `cn-math-taxonomy`，备用 https://cn-math-taxonomy.pages.dev/）。
+
+本仓库提供了白名单打包脚本 `scripts/deploy-cf.sh`，仅将线上必需的页面与数据文件（`index.html`、`sw.js`、`manifest.webmanifest`、`assets/`、`explore/`、`diagnose/`、`children/`、`learn/`、`vocab/`、`algorithms/`、`labs/`、`circuits/`、`games/` 及 `data/` 生产 JSON）打入临时目录后部署，避免把截图、源码脚本或大体积临时文件发布到 CDN：
+
+```bash
+export CLOUDFLARE_API_TOKEN="你的_API_Token"
+export CLOUDFLARE_ACCOUNT_ID="你的_Account_ID"   # 可选，脚本内置默认值
 ./scripts/deploy-cf.sh
 ```
 
-脚本会打包 `index.html`、`sw.js`、`manifest.webmanifest`、`assets/`（含图形库和图标）、`explore/`、`diagnose/`、`children/`、`data/` 中页面用到的文件，部署到 Cloudflare Pages 的 `main` 生产分支。不改动 VPS / Caddy。截图和出题批次不会打进部署包。
+---
+
+## 全站使用指南
+
+### 1. 推荐学习闭环（测 → 查 → 学 → 练 → 玩）
+1. **定靶诊断（`/diagnose/`）**：选择对应学科与年级/整册，或直接搜索当前卡壳的知识点（如「配方法」「现在完成时」）。系统会自适应出题，一旦答错即沿**先修依赖边**逐层向下追问，直到定位最底层的薄弱根因（例如高中函数概念错题回溯到初中二次函数，初中方程错题回溯到小学四则运算）。
+2. **定位图谱（`/explore/`）**：在诊断结果页或图谱页查看局部依赖树（支持调节向上 1–3 层先修或展开全部祖先，实线为硬先修、虚线为软先修），明确「先补什么、再学什么」。
+3. **费曼精讲（`/learn/`）**：点击图谱详情里的「配套费曼精讲」链接，或直接进入 `/learn/` 浏览 21 册跨学科视觉教材（342 模块、3,280 课时）。学习进度自动保存在浏览器 `localStorage`，支持按模块打卡与进度追踪。
+4. **动手实验（`/labs/` & `/circuits/` & `/algorithms/`）**：
+   - `/labs/`：拖动参数滑块观察正弦波 `y = A sin(ωx+φ)`、椭圆焦点离心率变化，操作化学活页实验与高阶思维建模器。
+   - `/circuits/`：在 57 节交互式电路课中直接拖拽电阻、电容、二极管与运放实时观察电流与波形，使用 12 个内置电子计算器（分压、RC 滤波、LED 限流等）。
+   - `/algorithms/`：逐一精读统治世界的十大算法，并在页内直接测试 SHA-256 单字符改动引发的雪崩效应与哈夫曼树实时压缩率。
+5. **词汇与游戏巩固（`/vocab/` & `/games/`）**：
+   - `/vocab/`：在 50 篇中英双语微故事中点击高亮词揭晓释义并听发音，或切换至「牛津 3000 词」按字母/CEFR 级别检索与情景对话跟读。
+   - `/games/`：畅玩 16 款纯静态学科小游戏（电路闯关、排序可视化、化学元素、遗传规律、汉字结构等）。
+
+### 2. 将 `/vocab/` 词库与语文知识包导入《刘晓艳行动》
+1. 打开 `/vocab/`，在顶部工具栏点击 **「导出《刘晓艳行动》词书 CSV」**（支持导出微故事高频词或牛津 3000 词，自动采用带 UTF-8 BOM 的 `word,meaning` 格式，单文件 ≤ 2 MB、≤ 12,000 条）。
+2. 打开《刘晓艳行动》（线上版或本机 Docker 挂载的 `http://localhost:8080/liuxiaoyan/`）。
+3. 进入游戏内 **「学习中心 → 自定义词书 → 导入词书」**，选择刚刚下载的 `.csv` 文件，即可立即在闯关模式中刷词与复习。
+4. 若使用后续定时生成的**语文知识手册词书包**（存放于 `data/liuxiaoyan-packs/chinese/`），同样支持按相同步骤一键导入《刘晓艳行动》进行知识点闯关自测。
+
+### 3. 本地学习数据与分享图说明
+- **完全本地隐私**：所有诊断记录、费曼阅读进度、词汇掌握状态均仅保存在当前浏览器的 `localStorage` 中，不上传任何服务器，无账号登录与付费墙。
+- **诊断分享图**：在 `/diagnose/` 结果页点击「生成分享图」，会在本地 Canvas 渲染 1080×1920 竖版总结图（含薄弱章节、根因定位与二维码，不含任何个人姓名），桌面端可一键下载，手机端长按即可保存。
+
+---
 
 ## 许可证 / License
 
@@ -650,24 +814,7 @@ python3 -m http.server 8000
 
 This project is licensed under CC BY-NC 4.0. For commercial licensing, please contact the author via X [@hassanyehiaa](https://x.com/hassanyehiaa), email [499749204@qq.com](mailto:499749204@qq.com), or open an issue.
 
-
-## Docker 本地一键部署
-
-本仓库已内置生产级轻量 Nginx 镜像配置（`Dockerfile`、`docker-compose.yml`、`nginx.conf`），支持 Gzip 压缩、PWA Service Worker 正确缓存策略及全部静态模块（含 `learn/` 费曼精讲、`vocab/` 情景词境与牛津 3000、`algorithms/` 十大算法、`labs/` 互动实验室）：
-
-```bash
-# 一键构建并后台启动（默认监听本机 8080 端口）
-docker compose up -d --build
-
-# 如需指定自定义端口（例如 3000）
-PORT=3000 docker compose up -d --build
-
-# 浏览器访问
-# http://localhost:8080/
-```
-
-### 集成开源项目致谢（MIT License）
+### 集成开源项目与外部联动致谢
 - **交互式电子电路实验（`/circuits/`，`apps/ohmwork/`）**：集成自 [linjiejim/ohmwork](https://github.com/linjiejim/ohmwork)（MIT License），Docker 构建阶段自动编译 57 节实时可拖动电路仿真课程、12 个电子计算器与开发板 3D 拆解。
 - **知识小游戏馆（`/games/`，`games/play/`）**：集成自 [HKUDS/Game-Anything](https://github.com/HKUDS/Game-Anything)（MIT License），内置 16 款覆盖电路、排序、化学、遗传、力学、汉字、气象等学科的纯静态 HTML5 游戏。
-
-- **《刘晓艳行动》可选本机离线挂载（`/liuxiaoyan/`）**：尊重 [gityuanbao/liuxiaoyan-action](https://github.com/gityuanbao/liuxiaoyan-action) 版权声明且避免 120 MB 资源撑爆仓库，未将其文件拷入 Git；如需本机 Docker 离线畅玩，在同级目录 `git clone --depth 1 https://github.com/gityuanbao/liuxiaoyan-action.git` 后，取消 `docker-compose.yml` 中 `volumes` 注释并重启容器即可（`/vocab/` 还支持一键导出 CSV 词书导入其自定义词库）。
+- **《刘晓艳行动》可选本机离线挂载（`/liuxiaoyan/`）**：尊重 [gityuanbao/liuxiaoyan-action](https://github.com/gityuanbao/liuxiaoyan-action) 版权声明（All Rights Reserved）且避免 120 MB 资源撑爆仓库，未将其文件拷入 Git；支持通过 `docker-compose.yml` 本机只读卷挂载，并与 `/vocab/` CSV 词书导出无缝联动。
