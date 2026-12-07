@@ -111,6 +111,7 @@
       var cls = 'mode-btn' + (state.tab === tb.id ? ' on' : '');
       html.push('<button type="button" class="' + cls + '" data-vtab="' + tb.id + '">' + tb.label + '</button>');
     });
+    html.push('<button type="button" id="export-csv-btn" class="mode-btn" style="border-color:#0f766e;color:#0f766e;background:#f0fdfa">⬇ 导出 CSV 词书（可导入《刘晓艳行动》）</button>');
     html.push('</div>');
     return html.join('');
   }
@@ -290,6 +291,40 @@
     ROOT.querySelectorAll('.speak-btn').forEach(function (btn) {
       btn.addEventListener('click', function () { speakText(btn.getAttribute('data-speak') || ''); });
     });
+    var expBtn = document.getElementById('export-csv-btn');
+    if (expBtn) {
+      expBtn.addEventListener('click', async function () {
+        var rows = ['word,meaning'];
+        var filename = 'context_vocab_stories.csv';
+        if (state.tab === 'oxford_list' || state.tab === 'oxford_dlg') {
+          var ox = await ensureOxfordWords();
+          filename = 'oxford_3000_wordlist.csv';
+          (ox.words || []).forEach(function (w) {
+            rows.push('"' + String(w.word).replace(/"/g, '""') + '","' + String(w.posLevel).replace(/"/g, '""') + '"');
+          });
+        } else {
+          var seen = {};
+          (state.storiesData.stories || []).forEach(function (st) {
+            (st.words || []).forEach(function (w) {
+              var k = w.word.toLowerCase();
+              if (seen[k]) return;
+              seen[k] = true;
+              rows.push('"' + String(w.word).replace(/"/g, '""') + '","' + String(w.pos + ' ' + w.meaning).replace(/"/g, '""') + '"');
+            });
+          });
+        }
+        var blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+    }
+
     ROOT.querySelectorAll('.story-done-btn').forEach(function (btn) {
       btn.addEventListener('click', function () { toggleDone(btn.getAttribute('data-done')); render(); });
     });

@@ -7,3 +7,8 @@ services:
     ports:
       - "${PORT:-8080}:80"
     restart: unless-stopped
+    # 可选：本机离线挂载《刘晓艳行动》（不纳入 Git 仓库，保护原项目版权与仓库体积）
+    # 用法：在同级目录执行 `git clone --depth 1 https://github.com/gityuanbao/liuxiaoyan-action.git`
+    # 然后取消下面两行注释，重新运行 `docker compose up -d` 即可访问 http://localhost:8080/liuxiaoyan/
+    # volumes:
+    #   - ../liuxiaoyan-action/docs:/usr/share/nginx/html/liuxiaoyan:ro

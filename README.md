@@ -669,3 +669,5 @@ PORT=3000 docker compose up -d --build
 ### 集成开源项目致谢（MIT License）
 - **交互式电子电路实验（`/circuits/`，`apps/ohmwork/`）**：集成自 [linjiejim/ohmwork](https://github.com/linjiejim/ohmwork)（MIT License），Docker 构建阶段自动编译 57 节实时可拖动电路仿真课程、12 个电子计算器与开发板 3D 拆解。
 - **知识小游戏馆（`/games/`，`games/play/`）**：集成自 [HKUDS/Game-Anything](https://github.com/HKUDS/Game-Anything)（MIT License），内置 16 款覆盖电路、排序、化学、遗传、力学、汉字、气象等学科的纯静态 HTML5 游戏。
+
+- **《刘晓艳行动》可选本机离线挂载（`/liuxiaoyan/`）**：尊重 [gityuanbao/liuxiaoyan-action](https://github.com/gityuanbao/liuxiaoyan-action) 版权声明且避免 120 MB 资源撑爆仓库，未将其文件拷入 Git；如需本机 Docker 离线畅玩，在同级目录 `git clone --depth 1 https://github.com/gityuanbao/liuxiaoyan-action.git` 后，取消 `docker-compose.yml` 中 `volumes` 注释并重启容器即可（`/vocab/` 还支持一键导出 CSV 词书导入其自定义词库）。

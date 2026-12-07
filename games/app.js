@@ -3,7 +3,7 @@
   'use strict';
 
   var ROOT = document.getElementById('games-root');
-  var state = { data: null, query: '', playing: null };
+  var state = { data: null, query: '', playing: null, lxyLocal: false };
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -48,6 +48,18 @@
     html.push('<div class="games-credit">开源致谢：<a href="https://github.com/HKUDS/Game-Anything" target="_blank" rel="noopener">HKUDS/Game-Anything</a>（MIT License）</div>');
     html.push('</section>');
 
+    html.push('<section class="game-card" style="--g-color:#e11d48;margin-bottom:16px">');
+    html.push('<div class="game-top"><span class="game-subj" style="background:#fff1f2;color:#be123c">英语词汇闯关 · 外部联动（Git源宝）</span><span class="game-time">' + (state.lxyLocal ? '● 本机 Docker 已挂载' : '支持本机 Docker 卷挂载 / 官方在线试玩') + '</span></div>');
+    html.push('<h3>《刘晓艳行动》词汇闯关（内置中高考 / 四六级 / 考研词书）</h3>');
+    html.push('<p class="game-goal">Godot 4 打造的英语刷词闯关游戏，支持导入自定义 CSV 词表——可在「<a href="../vocab/">词境</a>」板块一键导出高频微故事词表或牛津 3000 词表直接导入刷关！</p>');
+    html.push('<div class="game-actions" style="max-width:560px">');
+    if (state.lxyLocal) {
+      html.push('<a class="game-btn" style="background:#0f766e;border-color:#0f766e" href="../liuxiaoyan/" target="_blank" rel="noopener">本机离线直玩 →</a>');
+    }
+    html.push('<a class="game-btn" style="background:#e11d48;border-color:#e11d48" href="https://gityuanbao.github.io/liuxiaoyan-action/" target="_blank" rel="noopener">官方免安装试玩 ↗</a>');
+    html.push('<a class="game-btn sec" style="color:#be123c;border-color:#e11d48" href="https://www.bilibili.com/toy/liuxiaoyan-action/index.html" target="_blank" rel="noopener">B 站官方入口 ↗</a>');
+    html.push('</div></section>');
+
     html.push('<div class="games-toolbar">');
     html.push('<div style="font-size:14px;color:#475569">共 <strong>' + list.length + '</strong> 款纯静态离线可玩游戏</div>');
     html.push('<input id="games-q" class="games-search" type="search" placeholder="搜索学科或知识点，如 电路、排序、化学…" value="' + esc(state.query) + '">');
@@ -87,6 +99,10 @@
       });
     });
   }
+
+  fetch('../liuxiaoyan/index.html', { method: 'HEAD' })
+    .then(function (r) { if (r.ok) { state.lxyLocal = true; if (state.data) render(); } })
+    .catch(function () { /* not mounted locally */ });
 
   fetch('../data/games-catalog.json')
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
