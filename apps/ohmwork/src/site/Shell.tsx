@@ -2,6 +2,7 @@ import { Calculator, Shapes } from "lucide-react"
 import { Shell as CourseShell, type NavPage, type SearchGroup } from "jim-learn/kit"
 import type { Locale } from "@/i18n/locale"
 import { SITE_TEXT } from "@/i18n/site"
+import { SiteBridgeBar } from "@/site/SiteBridgeBar"
 import { TOOLS, toolPath, toolText } from "@/site/tools"
 
 /*
@@ -27,5 +28,10 @@ const search = (locale: Locale): SearchGroup[] => [
 ]
 
 export function Shell() {
-  return <CourseShell pages={pages} search={search} />
+  return (
+    <>
+      <SiteBridgeBar />
+      <CourseShell pages={pages} search={search} />
+    </>
+  )
 }
