@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "target_repo": "https://github.com/cautonwong/cn-math-taxonomy",
   "target_branch": "feat/feynman-learn",
-  "updated_at": "2026-12-07T03:52:30-08:00",
+  "updated_at": "2026-12-07T07:48:25-08:00",
   "tasks": [
     {
       "id": "P1.1",
@@ -16,7 +16,9 @@
       "id": "P1.2",
       "phase": "Phase 1: 工程底座与主站融合",
       "title": "Shell 顶栏接入主站导航并建立 Ohmwork 课程与主站知识图谱双向联动及进度同步",
-      "status": "pending"
+      "status": "completed",
+      "completed_at": "2026-12-07T07:48:25-08:00",
+      "summary": "Added SiteBridgeBar top navigation back to main site (/ /explore/ /diagnose/ /learn/ /labs/ /games/), created taxonomy-bridge.ts mapping Ohmwork chapters/lessons to real cn-math-taxonomy topic IDs with explore/diagnose deep links, synced visited lesson progress to localStorage cnmCircuits.progress.v1, and added taxonomy-bridge.test.tsx (14 files / 405 tests passed, Vite build 2802 modules)."
     },
     {
       "id": "P1.3",
