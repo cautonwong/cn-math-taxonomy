@@ -1,0 +1,22 @@
+import { PhysicsLab } from "@/widgets/stem/PhysicsLab"
+
+Whenever a restoring force is proportional to displacement ($F = -kx$), the system executes **Simple Harmonic Motion (SHM)**:
+
+$$x(t) = A\cos(\omega t + \varphi), \quad \omega = \sqrt{\frac{k}{m}}, \quad T = 2\pi\sqrt{\frac{m}{k}}$$
+
+Its period $T$ depends only on $m$ and $k$—not amplitude $A$—while total mechanical energy $E = \frac{1}{2}kA^2$ trades continuously between kinetic and spring potential energy.
+
+<PhysicsLab mode="shm" />
+
+<Quiz
+  question="If you double the amplitude A of a spring-mass oscillator (keeping m and k fixed), how do period T and total energy E change?"
+  options={["T doubles, E doubles", "T stays unchanged, E quadruples (4×)", "T halves, E doubles"]}
+  answer={1}
+  explain="Period T = 2π√(m/k) is independent of amplitude, while E = ½kA² scales with A² (4×)."
+  hints={["SHM is isochronous: period does not depend on A.", "", "Check the exponent of A in E = ½kA²."]}
+/>
+
+## Summary
+
+- $F = -kx$ yields period $T = 2\pi\sqrt{m/k}$ independent of amplitude.
+- Total energy $E = \frac{1}{2}kA^2$ oscillates between kinetic and potential forms.

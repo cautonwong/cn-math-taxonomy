@@ -1,0 +1,18 @@
+import { PhysicsLab } from "@/widgets/stem/PhysicsLab"
+
+Light crossing between refractive indices $n_1$ and $n_2$ obeys **Snell's Law** ($n_1\sin\theta_1 = n_2\sin\theta_2$). Going from denser to rarer medium ($n_1 > n_2$) beyond the critical angle $\theta_c = \arcsin(n_2/n_1)$ produces **Total Internal Reflection**—the principle behind fiber optics. Thin converging lenses obey $\frac{1}{u} + \frac{1}{v} = \frac{1}{f}$.
+
+<PhysicsLab mode="optics" />
+
+<Quiz
+  question="An object sits at u = 30 cm in front of a convex lens with focal length f = 15 cm (u = 2f). What image forms?"
+  options={["Inverted diminished real image", "Inverted same-size real image at v = 30 cm", "Upright magnified virtual image"]}
+  answer={1}
+  explain="From 1/30 + 1/v = 1/15, v = 30 cm and M = -v/u = -1 (inverted, same size, real)."
+  hints={["Diminished real images occur for u > 2f.", "", "Virtual upright images occur for u < f."]}
+/>
+
+## Summary
+
+- Snell's law: $n_1\sin\theta_1 = n_2\sin\theta_2$; TIR occurs when $n_1 > n_2$ and $\theta_1 > \theta_c$.
+- Thin lens formula: $\frac{1}{u} + \frac{1}{v} = \frac{1}{f}$.

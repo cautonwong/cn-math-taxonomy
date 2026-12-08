@@ -11,6 +11,7 @@ export const STAGES_EN: Record<string, Words> = {
   analog: { title: "Stage 2 · Semiconductors and analog", summary: "Circuits that control: switching, amplifying, regulating." },
   systems: { title: "Stage 3 · Digital, microcontrollers and sensors", summary: "From 0 and 1 to a system that senses the world." },
   practice: { title: "Stage 4 · Wireless and real design", summary: "A first look at RF, then turning what you know into a schematic and a board." },
+  stem: { title: "Interdisciplinary STEM Labs", summary: "Explore physics, math, chemistry, biology and geography with real-time interactive experiments linked to the knowledge graph." },
   teardowns: { title: "Teardowns · open-source boards", summary: "Put what you've learned to work on real boards: take boards with published schematics apart block by block, and see why every part is there." },
 }
 
@@ -27,6 +28,7 @@ export const CHAPTERS_EN: Record<string, Words> = {
   rf: { title: "RF and wireless", summary: "When signals leave the wire: waves, modulation, antennas and matching." },
   schematics: { title: "Reading schematics", summary: "Break an unfamiliar schematic into blocks you recognize." },
   design: { title: "Circuit and PCB design", summary: "From an idea to a working board, and how to debug it." },
+  physics: { title: "Interactive Physics Labs", summary: "Momentum collisions, simple harmonic motion, optics refraction and Faraday induction." },
   boards: { title: "Open-source board teardowns", summary: "From the power input to the main chip: each board in a few blocks. Predict, read the schematic step by step, then try it." },
 }
 
@@ -91,4 +93,8 @@ export const LESSONS_EN: Record<string, Words & { keywords?: string[] }> = {
   "mcu/industrial-rs485-can": { title: "Industrial RS-485, CAN and isolated power", summary: "120 Ω termination, fail-safe bias, and breaking ground loops with galvanic isolation." },
   "design/tvs-adc-antialiasing": { title: "TVS surge protection and ADC anti-aliasing", summary: "Series current limiting after TVS clamping and sizing analog RC anti-aliasing filters." },
   "boards/stm32-min-system": { title: "STM32 minimal system design", summary: "VDDA filtering, NRST reset, BOOT0 strapping, crystal load caps, and SWD debugging." },
+  "physics/mechanics-collision": { title: "Mechanics and 1D collisions", summary: "Tune masses, velocities and restitution e to inspect momentum conservation and kinetic energy loss." },
+  "physics/harmonic-oscillation": { title: "Simple harmonic oscillation", summary: "Adjust mass m, spring constant k and amplitude A to see isochronism and energy exchange." },
+  "physics/optics-refraction": { title: "Optics refraction and thin lenses", summary: "Snell's law, total internal reflection and convex lens imaging in real time." },
+  "physics/electromagnetic-induction": { title: "Electromagnetic induction and Faraday's law", summary: "Motional EMF, magnetic braking force and Lenz's law energy conservation." },
 }

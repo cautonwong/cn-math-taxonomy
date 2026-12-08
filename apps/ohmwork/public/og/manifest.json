@@ -1470,6 +1470,96 @@
         "Advanced",
         "About 20 min"
       ]
+    },
+    "/learn/physics": {
+      "kicker": "跨学科交互实验室",
+      "title": "物理交互实验",
+      "summary": "动量碰撞、简谐振动、光学折射成像与法拉第电磁感应，调参直观看清物理量之间的定量关系。",
+      "meta": [
+        "4 节课",
+        "约 48 分钟"
+      ]
+    },
+    "/learn/physics/mechanics-collision": {
+      "kicker": "物理交互实验 · 第 1 课",
+      "title": "力学受力与一维碰撞",
+      "summary": "调节质量、初速度与恢复系数 e，直观验证动量守恒与动能损耗。",
+      "meta": [
+        "基础",
+        "约 12 分钟"
+      ]
+    },
+    "/learn/physics/harmonic-oscillation": {
+      "kicker": "物理交互实验 · 第 2 课",
+      "title": "简谐振动与能量转换",
+      "summary": "拨动质量 m、劲度系数 k 与振幅 A，验证等时性与动能/势能实时互换。",
+      "meta": [
+        "基础",
+        "约 12 分钟"
+      ]
+    },
+    "/learn/physics/optics-refraction": {
+      "kicker": "物理交互实验 · 第 3 课",
+      "title": "光学折射、全反射与凸透镜成像",
+      "summary": "斯涅尔定律、临界角全反射以及薄透镜成像公式实时演算。",
+      "meta": [
+        "基础",
+        "约 12 分钟"
+      ]
+    },
+    "/learn/physics/electromagnetic-induction": {
+      "kicker": "物理交互实验 · 第 4 课",
+      "title": "电磁感应与法拉第定律",
+      "summary": "导体棒切割磁感线的动生电动势、安培力与能量守恒验证。",
+      "meta": [
+        "进阶",
+        "约 12 分钟"
+      ]
+    },
+    "/en/learn/physics": {
+      "kicker": "Interdisciplinary STEM Labs",
+      "title": "Interactive Physics Labs",
+      "summary": "Momentum collisions, simple harmonic motion, optics refraction and Faraday induction.",
+      "meta": [
+        "4 lessons",
+        "About 48 min"
+      ]
+    },
+    "/en/learn/physics/mechanics-collision": {
+      "kicker": "Interactive Physics Labs · Lesson 1",
+      "title": "Mechanics and 1D collisions",
+      "summary": "Tune masses, velocities and restitution e to inspect momentum conservation and kinetic energy loss.",
+      "meta": [
+        "Core",
+        "About 12 min"
+      ]
+    },
+    "/en/learn/physics/harmonic-oscillation": {
+      "kicker": "Interactive Physics Labs · Lesson 2",
+      "title": "Simple harmonic oscillation",
+      "summary": "Adjust mass m, spring constant k and amplitude A to see isochronism and energy exchange.",
+      "meta": [
+        "Core",
+        "About 12 min"
+      ]
+    },
+    "/en/learn/physics/optics-refraction": {
+      "kicker": "Interactive Physics Labs · Lesson 3",
+      "title": "Optics refraction and thin lenses",
+      "summary": "Snell's law, total internal reflection and convex lens imaging in real time.",
+      "meta": [
+        "Core",
+        "About 12 min"
+      ]
+    },
+    "/en/learn/physics/electromagnetic-induction": {
+      "kicker": "Interactive Physics Labs · Lesson 4",
+      "title": "Electromagnetic induction and Faraday's law",
+      "summary": "Motional EMF, magnetic braking force and Lenz's law energy conservation.",
+      "meta": [
+        "Advanced",
+        "About 12 min"
+      ]
     }
   }
 }

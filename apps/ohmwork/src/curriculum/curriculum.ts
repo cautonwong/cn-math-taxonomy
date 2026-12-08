@@ -1,4 +1,4 @@
-import { Activity, AudioWaveform, BatteryCharging, Binary, CircuitBoard, Cpu, Microchip, RadioTower, ScanSearch, Shapes, Thermometer, Triangle, Zap } from "lucide-react"
+import { Activity, Atom, AudioWaveform, BatteryCharging, Binary, CircuitBoard, Cpu, Microchip, RadioTower, ScanSearch, Shapes, Thermometer, Triangle, Zap } from "lucide-react"
 import { defineCurriculum, type Stage } from "jim-learn/kit/config"
 import { CHAPTERS_EN, LESSONS_EN, STAGES_EN } from "./curriculum.en.ts"
 
@@ -210,6 +210,25 @@ export const STAGES: Stage[] = [
           { slug: "raspberry-pi-pico", title: "拆一块 Raspberry Pi Pico", summary: "一颗升降压芯片怎么从 1.8–5.5 V 稳出 3.3 V，程序放在哪，按住 BOOTSEL 为什么会变成 U 盘。", level: "进阶", minutes: 30, keywords: ["Raspberry Pi", "Pico", "RP2040", "树莓派", "RT6150", "buck-boost", "升降压", "W25Q16", "QSPI", "BOOTSEL", "UF2", "VSYS", "开发板", "teardown"] },
           { slug: "esp32-devkitc", title: "拆一块 ESP32-DevKitC", summary: "模组里藏着什么，两只三极管怎么让它自己进下载模式，开机时哪几个脚碰不得。", level: "进阶", minutes: 30, keywords: ["ESP32", "DevKitC", "ESP32-WROOM-32E", "CP2102N", "esptool", "自动下载", "下载模式", "EN", "GPIO0", "BOOT", "strapping", "AMS1117", "开发板", "teardown"] },
           { slug: "stm32-min-system", title: "拆解 STM32 最小系统", summary: "VDDA 模拟滤波、NRST 复位、BOOT0 启动、8 MHz 晶振负载电容与 SWD 调试接口。", level: "进阶", minutes: 20, keywords: ["STM32", "最小系统", "BOOT0", "NRST", "VDDA", "HSE", "晶振负载电容", "SWD"] },
+        ],
+      },
+    ],
+  },
+  {
+    id: "stem",
+    title: "跨学科交互实验室",
+    summary: "用同样的动手实验方式探索物理、数学、化学、生物与地理核心规律，并与主站知识图谱双向联动。",
+    chapters: [
+      {
+        id: "physics",
+        title: "物理交互实验",
+        summary: "动量碰撞、简谐振动、光学折射成像与法拉第电磁感应，调参直观看清物理量之间的定量关系。",
+        icon: Atom,
+        lessons: [
+          { slug: "mechanics-collision", title: "力学受力与一维碰撞", summary: "调节质量、初速度与恢复系数 e，直观验证动量守恒与动能损耗。", level: "基础", minutes: 12, keywords: ["mechanics", "collision", "动量守恒", "弹性碰撞", "恢复系数"] },
+          { slug: "harmonic-oscillation", title: "简谐振动与能量转换", summary: "拨动质量 m、劲度系数 k 与振幅 A，验证等时性与动能/势能实时互换。", level: "基础", minutes: 12, keywords: ["SHM", "简谐振动", "弹簧振子", "周期", "共振"] },
+          { slug: "optics-refraction", title: "光学折射、全反射与凸透镜成像", summary: "斯涅尔定律、临界角全反射以及薄透镜成像公式实时演算。", level: "基础", minutes: 12, keywords: ["optics", "斯涅尔定律", "折射", "全反射", "凸透镜成像"] },
+          { slug: "electromagnetic-induction", title: "电磁感应与法拉第定律", summary: "导体棒切割磁感线的动生电动势、安培力与能量守恒验证。", level: "进阶", minutes: 12, keywords: ["Faraday", "电磁感应", "动生电动势", "楞次定律", "安培力"] },
         ],
       },
     ],

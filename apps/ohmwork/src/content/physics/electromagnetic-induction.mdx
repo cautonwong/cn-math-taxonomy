@@ -1,0 +1,22 @@
+import { PhysicsLab } from "@/widgets/stem/PhysicsLab"
+
+法拉第电磁感应定律揭示了发电机的本质：**闭合回路中磁通量的变化率决定感应电动势大小**（$\mathcal{E} = \left|\frac{\Delta \Phi}{\Delta t}\right|$）。当长度为 $L$ 的导体棒以速度 $v$ 垂直切割磁感应强度 $B$ 的匀强磁场时：
+
+$$\mathcal{E} = B L v, \quad I = \frac{\mathcal{E}}{R}, \quad F_{\text{安}} = B I L = \frac{B^2 L^2 v}{R}$$
+
+根据**楞次定律**，安培力总是阻碍导体棒的相对运动；外力克服安培力做功的功率 $P_{\text{外}} = F_{\text{安}} v$ 精确等于回路电热功率 $P_{\text{电}} = I^2 R$，完美体现能量守恒。
+
+<PhysicsLab mode="induction" />
+
+<Quiz
+  question="导体棒在匀强磁场中以速度 v 匀速切割磁感线，若将速度 v 提高为原来的 2 倍（B、L、R 不变），回路消耗的电功率 P 变为原来的几倍？"
+  options={["2 倍", "4 倍", "不变"]}
+  answer={1}
+  explain="E = BLv 变为 2 倍，电流 I = E/R 也变为 2 倍，故电功率 P = I²R = B²L²v²/R 变为原来的 4 倍。"
+  hints={["先算出感应电动势 E 和电流 I 的变化倍数。", "", "电功率与电流的平方成正比。"]}
+/>
+
+## 小结
+
+- 导体棒垂直切割磁感线产生动生电动势 $\mathcal{E} = BLv$。
+- 楞次定律的物理实质是能量守恒：克服安培力做的机械功全部转化为电能与焦耳热。

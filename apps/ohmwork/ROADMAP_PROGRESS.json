@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "target_repo": "https://github.com/cautonwong/cn-math-taxonomy",
   "target_branch": "feat/feynman-learn",
-  "updated_at": "2026-12-07T21:07:30-08:00",
+  "updated_at": "2026-12-07T22:01:20-08:00",
   "tasks": [
     {
       "id": "P1.1",
@@ -72,7 +72,9 @@
       "id": "P3.1",
       "phase": "Phase 3: 多学科交互实验扩编",
       "title": "物理交互模块（力学受力与碰撞、简谐振动、光学折射成像、电磁感应）及主站图谱联动",
-      "status": "pending"
+      "status": "completed",
+      "completed_at": "2026-12-07T22:01:20-08:00",
+      "summary": "Created Interdisciplinary STEM stage and Interactive Physics module: PhysicsLab widget (src/widgets/stem/PhysicsLab.tsx) with 4 real-time simulators (1D elastic/inelastic collision, spring-mass SHM & energy exchange, Snell refraction/TIR & thin lens imaging, Faraday motional EMF & Lenz power balance), 4 bilingual MDX lessons (physics/mechanics-collision, harmonic-oscillation, optics-refraction, electromagnetic-induction) with quizzes, bidirectional taxonomy-bridge links to real data/topics.json physics IDs (cnp_029..cnp_h128), synced public/og/manifest.json & OG PNGs, and added src/tests/physics-lab.test.tsx. Verified tsc --noEmit, Vitest (43/43), Vite build (2824 modules, 5.08s), and main-site tests (10 + 17 passed)."
     },
     {
       "id": "P3.2",

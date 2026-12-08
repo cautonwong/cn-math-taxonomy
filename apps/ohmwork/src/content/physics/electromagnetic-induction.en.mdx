@@ -1,0 +1,22 @@
+import { PhysicsLab } from "@/widgets/stem/PhysicsLab"
+
+Faraday's law states that induced EMF equals the rate of change of magnetic flux. A conducting rod of length $L$ sliding at speed $v$ perpendicular to field $B$ generates:
+
+$$\mathcal{E} = B L v, \quad I = \frac{\mathcal{E}}{R}, \quad F_{\text{Amp}} = B I L = \frac{B^2 L^2 v}{R}$$
+
+By **Lenz's law**, the magnetic braking force opposes motion, and mechanical input power $F_{\text{Amp}} v$ exactly equals electrical dissipation $I^2 R$.
+
+<PhysicsLab mode="induction" />
+
+<Quiz
+  question="If you double the rod speed v while keeping B, L, and R constant, how does electrical power P = I²R change?"
+  options={["Doubles (2×)", "Quadruples (4×)", "Stays unchanged"]}
+  answer={1}
+  explain="Doubling v doubles both E = BLv and I = E/R, so P = I²R increases by 4×."
+  hints={["Check how E and I scale with v first.", "", "Power scales as the square of current."]}
+/>
+
+## Summary
+
+- Motional EMF is $\mathcal{E} = BLv$ and magnetic braking force is $F_{\text{Amp}} = B^2L^2v/R$.
+- Lenz's law enforces energy conservation: $F_{\text{Amp}} v = I^2 R$.

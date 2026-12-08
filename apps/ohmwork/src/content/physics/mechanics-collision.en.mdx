@@ -1,0 +1,22 @@
+import { PhysicsLab } from "@/widgets/stem/PhysicsLab"
+
+When two gliders collide on a frictionless track, total momentum is always conserved regardless of whether they bounce cleanly or stick together:
+
+$$m_1 v_1 + m_2 v_2 = m_1 v_1' + m_2 v_2'$$
+
+The **coefficient of restitution** $e \in [0, 1]$ controls kinetic energy retention: $e=1$ is perfectly elastic ($\Delta E_k = 0$), while $e=0$ is completely inelastic (shared final velocity, maximum kinetic energy converted to heat).
+
+<PhysicsLab mode="collision" />
+
+<Quiz
+  question="Two equal 2 kg gliders collide elastically (e = 1) with v₁ = +4 m/s and v₂ = 0. What are their velocities after impact?"
+  options={["v₁' = 2 m/s, v₂' = 2 m/s", "v₁' = 0, v₂' = 4 m/s (velocity swap)", "v₁' = -4 m/s, v₂' = 0"]}
+  answer={1}
+  explain="Equal masses in a 1D elastic collision exchange velocities: glider 1 stops and glider 2 leaves at 4 m/s."
+  hints={["Shared velocity 2 m/s happens when e = 0.", "", "Reversing v₁ while v₂ stays 0 violates momentum conservation."]}
+/>
+
+## Summary
+
+- Total momentum is conserved whenever net external impulse is zero.
+- Coefficient of restitution $e$ governs kinetic energy loss from 0% ($e=1$) to maximum ($e=0$).

@@ -21,6 +21,26 @@ export const MAIN_SITE_LINKS: MainSiteLink[] = [
 ]
 
 export const LESSON_TAXONOMY_MAP: Record<string, TaxonomyTopicLink[]> = {
+  "physics/mechanics-collision": [
+    { id: "cnp_029", subject: "physics", label: "力", labelEn: "Force" },
+    { id: "cnp_h093", subject: "physics", label: "动量守恒定律", labelEn: "Momentum Conservation" },
+    { id: "cnp_h095", subject: "physics", label: "弹性碰撞和非弹性碰撞", labelEn: "Elastic & Inelastic Collisions" },
+  ],
+  "physics/harmonic-oscillation": [
+    { id: "cnp_h098", subject: "physics", label: "简谐运动", labelEn: "Simple Harmonic Motion" },
+    { id: "cnp_h100", subject: "physics", label: "简谐运动的回复力和能量", labelEn: "SHM Restoring Force & Energy" },
+    { id: "cnp_h103", subject: "physics", label: "受迫振动与共振", labelEn: "Forced Oscillation & Resonance" },
+  ],
+  "physics/optics-refraction": [
+    { id: "cnp_018", subject: "physics", label: "光的折射", labelEn: "Refraction of Light" },
+    { id: "cnp_022", subject: "physics", label: "凸透镜成像的规律", labelEn: "Convex Lens Imaging" },
+    { id: "cnp_h110", subject: "physics", label: "光的折射与全反射", labelEn: "Snell's Law & TIR" },
+  ],
+  "physics/electromagnetic-induction": [
+    { id: "cnp_h087", subject: "physics", label: "电磁感应现象及应用", labelEn: "Electromagnetic Induction" },
+    { id: "cnp_h126", subject: "physics", label: "法拉第电磁感应定律", labelEn: "Faraday's Law" },
+    { id: "cnp_h128", subject: "physics", label: "电磁感应中的电路、能量与动力学问题", labelEn: "Induction Energy & Dynamics" },
+  ],
   "basics/voltage-current-resistance": [
     { id: "cnp_061", subject: "physics", label: "电流和电路", labelEn: "Current & Circuits" },
     { id: "cnp_065", subject: "physics", label: "电压", labelEn: "Voltage" },
