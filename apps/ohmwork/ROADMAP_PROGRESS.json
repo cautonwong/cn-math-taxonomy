@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "target_repo": "https://github.com/cautonwong/cn-math-taxonomy",
   "target_branch": "feat/feynman-learn",
-  "updated_at": "2026-12-07T11:32:55-08:00",
+  "updated_at": "2026-12-07T16:49:35-08:00",
   "tasks": [
     {
       "id": "P1.1",
@@ -32,7 +32,9 @@
       "id": "P1.4",
       "phase": "Phase 1: 工程底座与主站融合",
       "title": "优化 src/films 音视频资源与 Three.js 路由级按需懒加载，压缩首屏与镜像体积",
-      "status": "pending"
+      "status": "completed",
+      "completed_at": "2026-12-07T16:49:35-08:00",
+      "summary": "Configured Rolldown explicit vendor code-splitting in vite.config.ts (vendor-three, vendor-katex, vendor-react, vendor-ui), shrinking entry index.js from 430.6 kB to 159.3 kB (-63%) and solid.js from 593.9 kB to 8.8 kB with zero chunk warnings; added immutable 1-year Nginx caching for /circuits/assets/ and perf-guards.test.ts (46 tests passed)."
     },
     {
       "id": "P2.1",

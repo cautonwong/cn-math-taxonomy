@@ -29,6 +29,21 @@ export default defineConfig({
   ],
   resolve: { alias: { "@": path.resolve(import.meta.dirname, "src") } },
   server: { port: SITE.devPort },
+  build: {
+    chunkSizeWarningLimit: 650,
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: "vendor-three", test: /node_modules[\\/]three[\\/]/, priority: 30 },
+            { name: "vendor-katex", test: /node_modules[\\/]katex[\\/]/, priority: 25 },
+            { name: "vendor-react", test: /node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/, priority: 20 },
+            { name: "vendor-ui", test: /node_modules[\\/](radix-ui|@radix-ui|lucide-react|cmdk|sonner)[\\/]/, priority: 15 },
+          ],
+        },
+      },
+    },
+  },
   test: {
     environment: "jsdom",
     setupFiles: ["jim-learn/kit/testing/setup"],
