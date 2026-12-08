@@ -1,0 +1,36 @@
+import { IndustrialInterfaceLab } from "@/widgets/industrial/IndustrialInterfaceLab"
+
+拿到一颗 STM32（如 STM32F103 / STM32G4 / STM32U5），想让它稳定上电、烧录并跑起来，最少需要五块外围电路：**电源与去耦、复位（NRST）、启动模式（BOOT）、时钟晶振（HSE/LSE）和 SWD 调试口**。
+
+## 1. 电源与模拟域去耦
+
+STM32 通常把数字电源（`VDD`/`VSS`）和模拟电源（`VDDA`/`VSSA`）分开：
+
+- 每对 `VDD`/`VSS` 引脚旁紧贴放置一颗 **100 nF 陶瓷去耦电容**，整颗芯片旁再放一颗 4.7 µF–10 µF 储能电容。
+- `VDDA` 通过磁珠（或 10 Ω 电阻）从 `VDD` 隔离引入，并配 100 nF + 1 µF 滤波，防止数字开关噪声串入片内 ADC 和 PLL。
+- `VBAT` 接纽扣电池或直接连到 `VDD`，切忌悬空。
+
+## 2. 复位电路（NRST）与启动引脚（BOOT0/1）
+
+- **NRST**：低电平有效，内部已有约 40 kΩ 弱上拉；外部常配 10 kΩ 上拉 + 100 nF 对地电容（保证上电复位脉宽并滤除毛刺）。
+- **BOOT0 / BOOT1**：上电瞬间锁存启动方式——正常工作时 `BOOT0` 通过 10 kΩ 下拉到地（从主 Flash 启动）；拉高 `BOOT0` 则进入芯片内置的 System Memory Bootloader（可用串口/USB 救砖）。
+
+## 3. 晶振负载电容与 SWD 调试
+
+外部高速晶振（HSE，常见 8 MHz）的匹配电容按公式 $C_1 = C_2 \approx 2(C_L - C_{\text{stray}})$ 选取，其中 $C_{\text{stray}}$ 为 PCB 走线与引脚杂散电容（通常 3–5 pF）。调试接口推荐 4 线 SWD（`3V3`、`GND`、`SWDIO`、`SWCLK`，最好再引出 `NRST` 以便芯片休眠时硬件复位连接）。
+
+<IndustrialInterfaceLab mode="stm32" />
+
+<Quiz
+  question="某 8 MHz 晶振标称负载电容 C_L = 18 pF，PCB 杂散电容估为 4 pF，外部匹配电容 C1、C2 最接近哪个值？"
+  options={["14 pF", "28 pF（选 E24 标准 27 pF）", "9 pF"]}
+  answer={1}
+  explain="C1 = C2 = 2 × (C_L − C_stray) = 2 × (18 − 4) = 28 pF，工程上取最接近的 27 pF。"
+  hints={["两颗电容对晶振是串联关系，等效电容为 C/2。", "", "9 pF 太小会导致起振频率偏高甚至停振。"]}
+/>
+
+## 小结
+
+- STM32 最小系统由电源去耦、NRST 复位、BOOT 启动配置、HSE/LSE 时钟与 SWD 调试五部分组成。
+- `VDDA` 独立滤波决定片内 ADC 精度；`BOOT0` 下拉保证正常从 Main Flash 启动。
+- 晶振负载电容按 $C_1 = C_2 = 2(C_L - C_{\text{stray}})$ 计算，布线需紧靠芯片并包地。

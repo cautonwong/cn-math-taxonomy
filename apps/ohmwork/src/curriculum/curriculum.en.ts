@@ -88,4 +88,7 @@ export const LESSONS_EN: Record<string, Words & { keywords?: string[] }> = {
   "boards/raspberry-pi-pico": { title: "Taking apart a Raspberry Pi Pico", summary: "How one buck-boost chip makes 3.3 V from anything between 1.8 and 5.5 V, where the program lives, and why holding BOOTSEL turns the board into a USB drive." },
   "boards/esp32-devkitc": { title: "Taking apart an ESP32-DevKitC", summary: "What the module hides, how two transistors put the chip into download mode by themselves, and which pins you can't tie up at boot." },
   "design/measurement": { title: "Instruments and debugging", summary: "Using a multimeter, an oscilloscope and a logic analyzer, and what to check first when a board won't work." },
+  "mcu/industrial-rs485-can": { title: "Industrial RS-485, CAN and isolated power", summary: "120 Ω termination, fail-safe bias, and breaking ground loops with galvanic isolation." },
+  "design/tvs-adc-antialiasing": { title: "TVS surge protection and ADC anti-aliasing", summary: "Series current limiting after TVS clamping and sizing analog RC anti-aliasing filters." },
+  "boards/stm32-min-system": { title: "STM32 minimal system design", summary: "VDDA filtering, NRST reset, BOOT0 strapping, crystal load caps, and SWD debugging." },
 }

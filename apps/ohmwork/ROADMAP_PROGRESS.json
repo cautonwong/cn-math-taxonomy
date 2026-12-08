@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "target_repo": "https://github.com/cautonwong/cn-math-taxonomy",
   "target_branch": "feat/feynman-learn",
-  "updated_at": "2026-12-07T20:31:00-08:00",
+  "updated_at": "2026-12-07T21:07:30-08:00",
   "tasks": [
     {
       "id": "P1.1",
@@ -64,7 +64,9 @@
       "id": "P2.4",
       "phase": "Phase 2: 电路实验室核心能力跃迁",
       "title": "增补 STM32 最小系统与工业接口（RS-485/CAN/隔离电源与 TVS/ADC 抗混叠）专题课",
-      "status": "pending"
+      "status": "completed",
+      "completed_at": "2026-12-07T21:07:30-08:00",
+      "summary": "Added IndustrialInterfaceLab widget (src/widgets/industrial/IndustrialInterfaceLab.tsx) and 3 bilingual MDX lessons: boards/stm32-min-system (VDD/VDDA decoupling, NRST RC, BOOT0/1, HSE crystal load caps, SWD), mcu/industrial-rs485-can (120 Ohm termination, fail-safe bias, galvanic isolation vs ground-loop CMV), and design/tvs-adc-antialiasing (TVS V_C + series current-limiting R_s + RC Nyquist anti-aliasing filter). Registered in curriculum.ts/curriculum.en.ts, synced public/og/manifest.json & OG PNGs, added src/tests/industrial-lab.test.tsx; verified tsc --noEmit, Vitest (41/41 targeted + SEO/i18n/design/quizzes), Vite build (2815 modules, 5.11s), and main-site tests (10 + 17 passed)."
     },
     {
       "id": "P3.1",

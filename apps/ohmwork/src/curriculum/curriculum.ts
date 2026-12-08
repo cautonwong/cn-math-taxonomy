@@ -132,6 +132,7 @@ export const STAGES: Stage[] = [
           { slug: "i2c", title: "I²C 总线", summary: "两根线挂很多芯片：地址、应答和上拉电阻。", level: "基础", minutes: 12, keywords: ["I2C", "IIC", "SDA", "SCL", "ACK", "从机地址", "上拉电阻"] },
           { slug: "spi", title: "SPI 总线", summary: "四根线的高速同步通信：时钟极性和相位。", level: "基础", minutes: 10, keywords: ["SPI", "MOSI", "MISO", "SCK", "CS", "CPOL", "CPHA", "片选"] },
           { slug: "buses-overview", title: "CAN、RS-485 与 USB 一览", summary: "走得更远、更抗干扰的总线，以及怎么选接口。", level: "进阶", minutes: 10, keywords: ["CAN", "RS-485", "USB", "差分信号", "终端电阻", "1-Wire", "I2S"] },
+          { slug: "industrial-rs485-can", title: "工业 RS-485、CAN 与隔离电源", summary: "120 Ω 终端匹配、失效保护偏置，以及隔离电源如何切断长线地环路。", level: "进阶", minutes: 16, keywords: ["RS-485", "CAN", "隔离电源", "数字隔离器", "地环路", "终端电阻", "共模电压"] },
         ],
       },
       {
@@ -189,6 +190,7 @@ export const STAGES: Stage[] = [
           { slug: "pcb-basics", title: "PCB 基础", summary: "层、走线、过孔和封装；线该画多宽。", level: "基础", minutes: 12, keywords: ["PCB", "走线", "过孔", "via", "铜厚", "线宽", "封装", "丝印", "阻焊", "四层板"] },
           { slug: "layout-emc", title: "布局、接地与 EMC", summary: "电流总要回来：回流路径、去耦环路和干扰。", level: "进阶", minutes: 14, keywords: ["layout", "grounding", "接地", "回流路径", "EMC", "EMI", "地平面", "串扰"] },
           { slug: "measurement", title: "仪器与调试", summary: "万用表、示波器、逻辑分析仪怎么用，板子不工作先查什么。", level: "基础", minutes: 12, keywords: ["multimeter", "oscilloscope", "万用表", "示波器", "逻辑分析仪", "触发", "探头", "调试"] },
+          { slug: "tvs-adc-antialiasing", title: "TVS 浪涌防护与 ADC 抗混叠前端", summary: "TVS 钳位残压分级限流与模拟 RC 抗混叠滤波器设计。", level: "进阶", minutes: 14, keywords: ["TVS", "ESD", "浪涌", "ADC", "抗混叠", "奈奎斯特", "RC 滤波", "钳位电压"] },
         ],
       },
     ],
@@ -207,6 +209,7 @@ export const STAGES: Stage[] = [
           { slug: "arduino-uno", title: "拆一块 Arduino Uno", summary: "电源怎么自动切换，程序怎么下载进去，打开串口为什么会复位。", level: "进阶", minutes: 30, keywords: ["Arduino", "Uno", "ATmega328P", "ATmega16U2", "auto reset", "自动复位", "电源切换", "FDN340P", "LMV358", "NCP1117", "开发板", "teardown"] },
           { slug: "raspberry-pi-pico", title: "拆一块 Raspberry Pi Pico", summary: "一颗升降压芯片怎么从 1.8–5.5 V 稳出 3.3 V，程序放在哪，按住 BOOTSEL 为什么会变成 U 盘。", level: "进阶", minutes: 30, keywords: ["Raspberry Pi", "Pico", "RP2040", "树莓派", "RT6150", "buck-boost", "升降压", "W25Q16", "QSPI", "BOOTSEL", "UF2", "VSYS", "开发板", "teardown"] },
           { slug: "esp32-devkitc", title: "拆一块 ESP32-DevKitC", summary: "模组里藏着什么，两只三极管怎么让它自己进下载模式，开机时哪几个脚碰不得。", level: "进阶", minutes: 30, keywords: ["ESP32", "DevKitC", "ESP32-WROOM-32E", "CP2102N", "esptool", "自动下载", "下载模式", "EN", "GPIO0", "BOOT", "strapping", "AMS1117", "开发板", "teardown"] },
+          { slug: "stm32-min-system", title: "拆解 STM32 最小系统", summary: "VDDA 模拟滤波、NRST 复位、BOOT0 启动、8 MHz 晶振负载电容与 SWD 调试接口。", level: "进阶", minutes: 20, keywords: ["STM32", "最小系统", "BOOT0", "NRST", "VDDA", "HSE", "晶振负载电容", "SWD"] },
         ],
       },
     ],

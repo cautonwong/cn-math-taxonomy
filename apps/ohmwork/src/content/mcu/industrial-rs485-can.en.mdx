@@ -1,0 +1,30 @@
+import { IndustrialInterfaceLab } from "@/widgets/industrial/IndustrialInterfaceLab"
+
+Factory floors, smart meters, and automotive harnesses run hundreds of meters beside motors and inverters. Single-ended UART fails quickly; **differential buses (RS-485 / CAN) plus galvanic isolation** keep links alive.
+
+## 1. Differential Signaling & 120 Ω Termination
+
+Both RS-485 (`A`/`B`) and CAN (`CANH`/`CANL`) encode bits in the voltage difference across a twisted pair, rejecting common-mode noise automatically.
+
+- Place **120 Ω termination resistors only at the two physical ends** of the trunk (~60 Ω measured across the bus at DC) to absorb reflections.
+- Add RS-485 fail-safe bias resistors so idle buses stay cleanly above +200 mV.
+
+## 2. Why Isolated Power + Digital Isolators Matter
+
+Ground potential differences between distant cabinets easily exceed 10 V, exceeding non-isolated transceiver common-mode limits (-7 V to +12 V). An **isolated DC-DC converter plus digital isolator** breaks the ground loop completely.
+
+<IndustrialInterfaceLab mode="rs485-can" />
+
+<Quiz
+  question="On a 300 m daisy-chained RS-485 bus with 16 meters, where should 120 Ω termination resistors be installed?"
+  options={["On all 16 devices", "Only at the two physical ends of the bus", "Nowhere"]}
+  answer={1}
+  explain="Only the two physical ends terminate the 120 Ω line (60 Ω DC equivalent); terminating all 16 nodes overloads the driver at 7.5 Ω."
+  hints={["16 parallel 120 Ω resistors drop the load to 7.5 Ω.", "", "300 m unterminated cable suffers heavy reflections."]}
+/>
+
+## Summary
+
+- Differential signaling cancels common-mode noise along twisted pairs.
+- Terminate only the two physical ends with 120 Ω resistors.
+- Use galvanic isolation (isolated supply + digital isolator) across distant grounds.

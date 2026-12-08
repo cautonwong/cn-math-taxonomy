@@ -1,0 +1,34 @@
+import { IndustrialInterfaceLab } from "@/widgets/industrial/IndustrialInterfaceLab"
+
+To bring up an STM32 microcontroller reliably (F103, G4, or U5), five minimal blocks are required: **power decoupling, NRST reset, BOOT strapping, HSE/LSE crystals, and the SWD debug header**.
+
+## 1. Power & Analog Domain Decoupling
+
+- Place a **100 nF MLCC** right next to every `VDD`/`VSS` pair plus a bulk 4.7–10 µF capacitor nearby.
+- Feed `VDDA` through a ferrite bead with 100 nF + 1 µF bypass capacitors so digital switching noise stays out of the ADC and PLL.
+- Tie `VBAT` to a coin cell or `VDD`; never leave it floating.
+
+## 2. Reset (NRST) & Boot Strapping
+
+- `NRST` is active-low: use an external 10 kΩ pull-up and 100 nF capacitor to ground for clean power-on reset and glitch immunity.
+- Pull `BOOT0` low through 10 kΩ for normal Main Flash boot; pulling `BOOT0` high enters the factory ROM bootloader.
+
+## 3. Crystal Load Capacitors & SWD
+
+Size the two external load capacitors with $C_1 = C_2 \approx 2(C_L - C_{\text{stray}})$, where $C_{\text{stray}}$ is typically 3–5 pF. Always break out `SWDIO`, `SWCLK`, `GND`, `3V3`, and `NRST`.
+
+<IndustrialInterfaceLab mode="stm32" />
+
+<Quiz
+  question="For an 8 MHz crystal with C_L = 18 pF and C_stray = 4 pF, what external capacitor value should you pick for C1 and C2?"
+  options={["14 pF", "28 pF (nearest E24: 27 pF)", "9 pF"]}
+  answer={1}
+  explain="Because C1 and C2 sit in series across the crystal, C1 = C2 = 2 × (18 − 4) = 28 pF (use 27 pF)."
+  hints={["The two capacitors act in series across the crystal.", "", "9 pF pulls the oscillation frequency too high."]}
+/>
+
+## Summary
+
+- Five blocks make an STM32 run: decoupling, NRST, BOOT strapping, crystals, and SWD.
+- Filter `VDDA` separately for clean ADC readings and pull `BOOT0` low for Main Flash boot.
+- Size crystal caps using $C_1 = C_2 = 2(C_L - C_{\text{stray}})$.

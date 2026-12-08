@@ -1,0 +1,26 @@
+import { IndustrialInterfaceLab } from "@/widgets/industrial/IndustrialInterfaceLab"
+
+External ports on industrial boards face two classic hazards: **ESD/surge transients destroying MCU pins** and **high-frequency noise aliasing irreversibly into ADC readings**.
+
+## 1. TVS Clamping & Series Current Limiting
+
+Pick a TVS diode by three voltages: standoff $V_{\text{RWM}}$ above max operating voltage, breakdown $V_{\text{BR}}$, and max clamping voltage $V_C$. Because $V_C$ during a surge (9–15 V) still exceeds a 3.3 V MCU pin rating, place the TVS right at the connector to absorb the bulk energy and add a series resistor $R_s$ (e.g. 1 kΩ) to cap pin injection current below 5 mA.
+
+## 2. ADC Anti-Aliasing RC Front-End
+
+Any noise above Nyquist ($f_N = f_s/2$) folds into the baseband and cannot be removed digitally afterward. Size an analog RC low-pass filter with $f_c = 1/(2\pi RC)$ well below $f_s/2$ while keeping $C$ close to the ADC pin as a charge reservoir for the sample-and-hold capacitor.
+
+<IndustrialInterfaceLab mode="tvs-adc" />
+
+<Quiz
+  question="Why add a series resistor R_s between a TVS (V_C = 9.2 V) and a 3.3 V MCU input pin?"
+  options={["To speed up the TVS", "To limit residual surge current into the 3.3 V pin (e.g. ≤ 5 mA) while the TVS clamps at 9.2 V", "To boost signal bandwidth"]}
+  answer={1}
+  explain="During a surge the TVS clamps at V_C = 9.2 V, which still exceeds 3.3 V; R_s safely limits current into the MCU's internal clamp diodes."
+  hints={["The TVS turns on from port voltage, not downstream R_s.", "", "A series resistor reduces bandwidth rather than boosting it."]}
+/>
+
+## Summary
+
+- Put the TVS at the connector for bulk surge energy and add $R_s$ to protect 3.3 V MCU pins from $V_C$.
+- Filter frequencies above $f_s/2$ in the analog domain before ADC sampling to prevent aliasing.
