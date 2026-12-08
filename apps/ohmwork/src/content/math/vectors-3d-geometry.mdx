@@ -1,0 +1,23 @@
+import { MathLab } from "@/widgets/stem/MathLab"
+
+在立体几何中，建立空间直角坐标系后，两条直线的夹角、直线与平面的夹角、二面角都可以用**空间向量的数量积与叉积（法向量）**一步算清：
+
+$$\vec{a}\cdot\vec{b} = a_x b_x + a_y b_y + a_z b_z = |\vec{a}||\vec{b}|\cos\theta$$
+
+- 当 $\vec{a}\cdot\vec{b} = 0$ 时，两非零向量互相**垂直（正交）**。
+- 叉积 $\vec{a}\times\vec{b}$ 得到的向量同时垂直于 $\vec{a}$ 和 $\vec{b}$，可直接作为它们张成平面的**法向量**。
+
+<MathLab mode="vectors" />
+
+<Quiz
+  question="已知空间向量 a = (1, 2, 2)，b = (2, -1, 0)，它们的夹角 θ 是多少？"
+  options={["45°", "90°（正交垂直）", "60°"]}
+  answer={1}
+  explain="数量积 a·b = 1×2 + 2×(-1) + 2×0 = 0，故两向量互相垂直，夹角为 90°。"
+  hints={["先计算数量积 a_x b_x + a_y b_y + a_z b_z。", "", "数量积为 0 说明 cos θ = 0。"]}
+/>
+
+## 小结
+
+- 数量积 $\vec{a}\cdot\vec{b} = |\vec{a}||\vec{b}|\cos\theta$ 用于求模长、夹角与判定垂直。
+- 叉积 $\vec{a}\times\vec{b}$ 可快速构造平面法向量。

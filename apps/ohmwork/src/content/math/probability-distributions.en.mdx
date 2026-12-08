@@ -1,0 +1,18 @@
+import { MathLab } from "@/widgets/stem/MathLab"
+
+Repeating $n$ independent Bernoulli trials with success probability $p$ yields the **Binomial distribution** $X \sim B(n, p)$ with mean $E(X) = np$ and variance $D(X) = np(1-p)$. As $n$ grows, the histogram approaches a **Normal bell curve** $N(np, np(1-p))$.
+
+<MathLab mode="probability" />
+
+<Quiz
+  question="For X ~ B(12, 0.5), what are the expectation E(X) and variance D(X)?"
+  options={["E(X) = 6, D(X) = 3", "E(X) = 6, D(X) = 6", "E(X) = 12, D(X) = 3"]}
+  answer={0}
+  explain="E(X) = np = 6 and D(X) = np(1 - p) = 12 × 0.5 × 0.5 = 3."
+  hints={["", "Remember variance multiplies by (1 - p).", "Mean is np, not n."]}
+/>
+
+## Summary
+
+- Binomial $B(n, p)$ has $E(X) = np$ and $D(X) = np(1-p)$.
+- Large $n$ approximates a normal distribution $N(\mu, \sigma^2)$.

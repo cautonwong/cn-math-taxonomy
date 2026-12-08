@@ -1,0 +1,22 @@
+import { MathLab } from "@/widgets/stem/MathLab"
+
+进行 $n$ 次独立重复伯努利试验，每次成功概率为 $p$，成功次数 $X$ 服从**二项分布** $X \sim B(n, p)$：
+
+$$P(X = k) = \binom{n}{k} p^k (1-p)^{n-k}, \quad E(X) = np, \quad D(X) = np(1-p)$$
+
+随着试验次数 $n$ 增大，二项分布的直方图会自然逼近对称钟形的**正态分布** $N(\mu, \sigma^2)$（其中 $\mu = np$，$\sigma = \sqrt{np(1-p)}$），这就是中心极限定理的直观体现。
+
+<MathLab mode="probability" />
+
+<Quiz
+  question="某独立重复试验服从二项分布 X ~ B(12, 0.5)，其数学期望 E(X) 与方差 D(X) 分别是多少？"
+  options={["E(X) = 6，D(X) = 3", "E(X) = 6，D(X) = 6", "E(X) = 12，D(X) = 3"]}
+  answer={0}
+  explain="E(X) = np = 12 × 0.5 = 6，方差 D(X) = np(1 − p) = 12 × 0.5 × 0.5 = 3。"
+  hints={["", "别忘了方差公式还要乘以 (1 − p)。", "E(X) = np，不是 n。"]}
+/>
+
+## 小结
+
+- 二项分布 $B(n, p)$ 的期望为 $np$、方差为 $np(1-p)$。
+- $n$ 足够大时，二项分布趋近正态分布 $N(np, np(1-p))$。

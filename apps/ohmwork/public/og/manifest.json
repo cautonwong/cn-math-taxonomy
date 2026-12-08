@@ -1560,6 +1560,96 @@
         "Advanced",
         "About 12 min"
       ]
+    },
+    "/learn/math": {
+      "kicker": "跨学科交互实验室",
+      "title": "数学交互实验",
+      "summary": "微积分切线与黎曼和、圆锥曲线离心率、三维空间向量投影以及概率分布动态演化。",
+      "meta": [
+        "4 节课",
+        "约 48 分钟"
+      ]
+    },
+    "/learn/math/calculus-derivative-integral": {
+      "kicker": "数学交互实验 · 第 1 课",
+      "title": "导数切线与定积分黎曼和",
+      "summary": "拖动切点与分割区间数 n，直观感受瞬时变化率与微积分基本定理。",
+      "meta": [
+        "基础",
+        "约 12 分钟"
+      ]
+    },
+    "/learn/math/conic-sections": {
+      "kicker": "数学交互实验 · 第 2 课",
+      "title": "圆锥曲线与离心率",
+      "summary": "调节离心率 e 与焦准距 p，看椭圆、抛物线、双曲线如何由同一统一定义演化。",
+      "meta": [
+        "基础",
+        "约 12 分钟"
+      ]
+    },
+    "/learn/math/vectors-3d-geometry": {
+      "kicker": "数学交互实验 · 第 3 课",
+      "title": "空间向量与立体几何",
+      "summary": "调节三维向量坐标与视角，实时查看点积夹角、投影长度与叉积法向量面积。",
+      "meta": [
+        "进阶",
+        "约 12 分钟"
+      ]
+    },
+    "/learn/math/probability-distributions": {
+      "kicker": "数学交互实验 · 第 4 课",
+      "title": "概率分布：二项与正态",
+      "summary": "改变试验次数 n、成功概率 p 与正态参数，见证二项分布向正态钟形曲线收敛。",
+      "meta": [
+        "基础",
+        "约 12 分钟"
+      ]
+    },
+    "/en/learn/math": {
+      "kicker": "Interdisciplinary STEM Labs",
+      "title": "Interactive Math Labs",
+      "summary": "Derivatives & Riemann sums, conic eccentricity, 3D vector dot/cross products and probability distributions.",
+      "meta": [
+        "4 lessons",
+        "About 48 min"
+      ]
+    },
+    "/en/learn/math/calculus-derivative-integral": {
+      "kicker": "Interactive Math Labs · Lesson 1",
+      "title": "Derivatives, tangents and Riemann sums",
+      "summary": "Slide the tangent point and partition count n to connect instantaneous slope with area.",
+      "meta": [
+        "Core",
+        "About 12 min"
+      ]
+    },
+    "/en/learn/math/conic-sections": {
+      "kicker": "Interactive Math Labs · Lesson 2",
+      "title": "Conic sections and eccentricity",
+      "summary": "Vary eccentricity e and focus-directrix distance p to morph ellipses, parabolas and hyperbolas.",
+      "meta": [
+        "Core",
+        "About 12 min"
+      ]
+    },
+    "/en/learn/math/vectors-3d-geometry": {
+      "kicker": "Interactive Math Labs · Lesson 3",
+      "title": "3D vectors and solid geometry",
+      "summary": "Inspect 3D dot products, projections, angles and cross-product normal areas interactively.",
+      "meta": [
+        "Advanced",
+        "About 12 min"
+      ]
+    },
+    "/en/learn/math/probability-distributions": {
+      "kicker": "Interactive Math Labs · Lesson 4",
+      "title": "Probability: binomial and normal",
+      "summary": "Tune trials n, probability p and normal parameters to watch binomial bars converge to a bell curve.",
+      "meta": [
+        "Core",
+        "About 12 min"
+      ]
     }
   }
 }

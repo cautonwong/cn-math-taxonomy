@@ -1,0 +1,20 @@
+import { MathLab } from "@/widgets/stem/MathLab"
+
+Calculus connects instantaneous change (**derivatives**, tangent slope $f'(x_0)$) with accumulated area (**definite integrals**, limit of Riemann sums):
+
+$$f'(x_0) = \lim_{\Delta x \to 0}\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}, \quad \int_a^b f(x)\,dx = F(b) - F(a)$$
+
+<MathLab mode="calculus" />
+
+<Quiz
+  question="For f(x) = 0.5x² + 1, what is the tangent slope f'(2) at x₀ = 2?"
+  options={["1", "2", "3"]}
+  answer={1}
+  explain="Differentiating gives f'(x) = x, so f'(2) = 2 (while f(2) = 3 is the height)."
+  hints={["Apply the power rule to 0.5x².", "", "3 is the y-value f(2), not the slope."]}
+/>
+
+## Summary
+
+- $f'(x_0)$ gives the tangent slope at $x_0$.
+- Finer Riemann partitions converge to the exact definite integral.

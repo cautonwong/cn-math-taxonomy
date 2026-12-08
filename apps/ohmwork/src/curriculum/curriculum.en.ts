@@ -29,6 +29,7 @@ export const CHAPTERS_EN: Record<string, Words> = {
   schematics: { title: "Reading schematics", summary: "Break an unfamiliar schematic into blocks you recognize." },
   design: { title: "Circuit and PCB design", summary: "From an idea to a working board, and how to debug it." },
   physics: { title: "Interactive Physics Labs", summary: "Momentum collisions, simple harmonic motion, optics refraction and Faraday induction." },
+  math: { title: "Interactive Math Labs", summary: "Derivatives & Riemann sums, conic eccentricity, 3D vector dot/cross products and probability distributions." },
   boards: { title: "Open-source board teardowns", summary: "From the power input to the main chip: each board in a few blocks. Predict, read the schematic step by step, then try it." },
 }
 
@@ -97,4 +98,8 @@ export const LESSONS_EN: Record<string, Words & { keywords?: string[] }> = {
   "physics/harmonic-oscillation": { title: "Simple harmonic oscillation", summary: "Adjust mass m, spring constant k and amplitude A to see isochronism and energy exchange." },
   "physics/optics-refraction": { title: "Optics refraction and thin lenses", summary: "Snell's law, total internal reflection and convex lens imaging in real time." },
   "physics/electromagnetic-induction": { title: "Electromagnetic induction and Faraday's law", summary: "Motional EMF, magnetic braking force and Lenz's law energy conservation." },
+  "math/calculus-derivative-integral": { title: "Derivatives, tangents and Riemann sums", summary: "Slide the tangent point and partition count n to connect instantaneous slope with area." },
+  "math/conic-sections": { title: "Conic sections and eccentricity", summary: "Vary eccentricity e and focus-directrix distance p to morph ellipses, parabolas and hyperbolas." },
+  "math/vectors-3d-geometry": { title: "3D vectors and solid geometry", summary: "Inspect 3D dot products, projections, angles and cross-product normal areas interactively." },
+  "math/probability-distributions": { title: "Probability: binomial and normal", summary: "Tune trials n, probability p and normal parameters to watch binomial bars converge to a bell curve." },
 }

@@ -1,4 +1,4 @@
-import { Activity, Atom, AudioWaveform, BatteryCharging, Binary, CircuitBoard, Cpu, Microchip, RadioTower, ScanSearch, Shapes, Thermometer, Triangle, Zap } from "lucide-react"
+import { Activity, Atom, AudioWaveform, BatteryCharging, Binary, CircuitBoard, Cpu, Microchip, RadioTower, ScanSearch, Shapes, Sigma, Thermometer, Triangle, Zap } from "lucide-react"
 import { defineCurriculum, type Stage } from "jim-learn/kit/config"
 import { CHAPTERS_EN, LESSONS_EN, STAGES_EN } from "./curriculum.en.ts"
 
@@ -229,6 +229,18 @@ export const STAGES: Stage[] = [
           { slug: "harmonic-oscillation", title: "简谐振动与能量转换", summary: "拨动质量 m、劲度系数 k 与振幅 A，验证等时性与动能/势能实时互换。", level: "基础", minutes: 12, keywords: ["SHM", "简谐振动", "弹簧振子", "周期", "共振"] },
           { slug: "optics-refraction", title: "光学折射、全反射与凸透镜成像", summary: "斯涅尔定律、临界角全反射以及薄透镜成像公式实时演算。", level: "基础", minutes: 12, keywords: ["optics", "斯涅尔定律", "折射", "全反射", "凸透镜成像"] },
           { slug: "electromagnetic-induction", title: "电磁感应与法拉第定律", summary: "导体棒切割磁感线的动生电动势、安培力与能量守恒验证。", level: "进阶", minutes: 12, keywords: ["Faraday", "电磁感应", "动生电动势", "楞次定律", "安培力"] },
+        ],
+      },
+      {
+        id: "math",
+        title: "数学交互实验",
+        summary: "微积分切线与黎曼和、圆锥曲线离心率、三维空间向量投影以及概率分布动态演化。",
+        icon: Sigma,
+        lessons: [
+          { slug: "calculus-derivative-integral", title: "导数切线与定积分黎曼和", summary: "拖动切点与分割区间数 n，直观感受瞬时变化率与微积分基本定理。", level: "基础", minutes: 12, keywords: ["calculus", "导数", "切线", "定积分", "黎曼和", "微积分"] },
+          { slug: "conic-sections", title: "圆锥曲线与离心率", summary: "调节离心率 e 与焦准距 p，看椭圆、抛物线、双曲线如何由同一统一定义演化。", level: "基础", minutes: 12, keywords: ["conic", "椭圆", "双曲线", "抛物线", "离心率", "焦点"] },
+          { slug: "vectors-3d-geometry", title: "空间向量与立体几何", summary: "调节三维向量坐标与视角，实时查看点积夹角、投影长度与叉积法向量面积。", level: "进阶", minutes: 12, keywords: ["vector", "空间向量", "点积", "叉积", "立体几何", "投影"] },
+          { slug: "probability-distributions", title: "概率分布：二项与正态", summary: "改变试验次数 n、成功概率 p 与正态参数，见证二项分布向正态钟形曲线收敛。", level: "基础", minutes: 12, keywords: ["probability", "二项分布", "正态分布", "均值", "方差", "中心极限定理"] },
         ],
       },
     ],

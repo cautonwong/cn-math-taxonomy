@@ -21,6 +21,26 @@ export const MAIN_SITE_LINKS: MainSiteLink[] = [
 ]
 
 export const LESSON_TAXONOMY_MAP: Record<string, TaxonomyTopicLink[]> = {
+  "math/calculus-derivative-integral": [
+    { id: "cnm_h217", subject: "math", label: "导数的概念", labelEn: "Concept of Derivative" },
+    { id: "cnm_h219", subject: "math", label: "导数的几何意义", labelEn: "Geometric Meaning of Derivative" },
+    { id: "cnm_h221", subject: "math", label: "基本初等函数的导数", labelEn: "Derivatives of Elementary Functions" },
+  ],
+  "math/conic-sections": [
+    { id: "cnm_h184", subject: "math", label: "椭圆的标准方程", labelEn: "Standard Equation of Ellipse" },
+    { id: "cnm_h189", subject: "math", label: "双曲线的标准方程", labelEn: "Standard Equation of Hyperbola" },
+    { id: "cnm_h193", subject: "math", label: "抛物线的标准方程", labelEn: "Standard Equation of Parabola" },
+  ],
+  "math/vectors-3d-geometry": [
+    { id: "cnm_h144", subject: "math", label: "空间向量的概念", labelEn: "3D Vectors" },
+    { id: "cnm_h146", subject: "math", label: "空间向量的数量积", labelEn: "3D Dot Product" },
+    { id: "cnm_h147", subject: "math", label: "空间向量的模与夹角", labelEn: "Vector Magnitude & Angle" },
+  ],
+  "math/probability-distributions": [
+    { id: "cnm_h255", subject: "math", label: "二项分布", labelEn: "Binomial Distribution" },
+    { id: "cnm_h256", subject: "math", label: "二项分布的均值与方差", labelEn: "Binomial Mean & Variance" },
+    { id: "cnm_h259", subject: "math", label: "正态分布的特征", labelEn: "Normal Distribution" },
+  ],
   "physics/mechanics-collision": [
     { id: "cnp_029", subject: "physics", label: "力", labelEn: "Force" },
     { id: "cnp_h093", subject: "physics", label: "动量守恒定律", labelEn: "Momentum Conservation" },
@@ -144,6 +164,8 @@ const CHAPTER_FALLBACK_MAP: Record<string, TaxonomyTopicLink[]> = {
   boards: [{ id: "cnp_h143", subject: "physics", label: "自动控制硬件实践", labelEn: "Hardware Boards" }],
   schematics: [{ id: "cnp_061", subject: "physics", label: "电路图与电流", labelEn: "Schematics" }],
   design: [{ id: "cnp_h079", subject: "physics", label: "闭合电路与工程设计", labelEn: "Circuit Design" }],
+  physics: [{ id: "cnp_h093", subject: "physics", label: "动量守恒定律", labelEn: "Momentum Conservation" }],
+  math: [{ id: "cnm_h217", subject: "math", label: "导数的概念", labelEn: "Derivatives" }],
 }
 
 export function getLinkedTopics(chapterId?: string, lessonSlug?: string): TaxonomyTopicLink[] {

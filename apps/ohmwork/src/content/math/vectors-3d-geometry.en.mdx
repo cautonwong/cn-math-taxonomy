@@ -1,0 +1,22 @@
+import { MathLab } from "@/widgets/stem/MathLab"
+
+In 3D coordinate geometry, angles, perpendicularity, and plane normals reduce to **dot products** and **cross products**:
+
+$$\vec{a}\cdot\vec{b} = a_x b_x + a_y b_y + a_z b_z = |\vec{a}||\vec{b}|\cos\theta$$
+
+When $\vec{a}\cdot\vec{b} = 0$, the vectors are orthogonal; $\vec{a}\times\vec{b}$ yields a normal vector perpendicular to both.
+
+<MathLab mode="vectors" />
+
+<Quiz
+  question="What is the angle between a = (1, 2, 2) and b = (2, -1, 0)?"
+  options={["45°", "90° (orthogonal)", "60°"]}
+  answer={1}
+  explain="a·b = 1×2 + 2×(-1) + 2×0 = 0, so the vectors are perpendicular (90°)."
+  hints={["Compute the dot product first.", "", "Zero dot product implies cos θ = 0."]}
+/>
+
+## Summary
+
+- Dot product gives angles and orthogonality ($\vec{a}\cdot\vec{b}=0$).
+- Cross product $\vec{a}\times\vec{b}$ generates a plane normal vector.
