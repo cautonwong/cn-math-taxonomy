@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "target_repo": "https://github.com/cautonwong/cn-math-taxonomy",
   "target_branch": "feat/feynman-learn",
-  "updated_at": "2026-12-07T16:49:35-08:00",
+  "updated_at": "2026-12-07T17:25:25-08:00",
   "tasks": [
     {
       "id": "P1.1",
@@ -40,7 +40,9 @@
       "id": "P2.1",
       "phase": "Phase 2: 电路实验室核心能力跃迁",
       "title": "实现前端轻量 MNA（改进节点分析）直流/交流电路求解内核及单元测试",
-      "status": "pending"
+      "status": "completed",
+      "completed_at": "2026-12-07T17:25:25-08:00",
+      "summary": "Implemented zero-dependency TypeScript MNA circuit solver in src/lab/mna-solver.ts supporting DC operating point (R/C/L/V/I/OpAmp + Newton-Raphson Shockley Diode), AC complex phasor & logarithmic Bode sweep, and Backward-Euler transient step response; added 7 unit tests in src/tests/mna-solver.test.ts (all passed, Vite build 6.00s)."
     },
     {
       "id": "P2.2",
