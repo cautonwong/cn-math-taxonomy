@@ -1,5 +1,5 @@
 /*
- * Ohmwork's own words, per language: its pages in the sidebar and ⌘K (toolbox, symbols), the home page's pitch
+ * Ohmwork's own words, per language: its pages in the sidebar and ⌘K (toolbox, symbols, sandbox), the home page's pitch
  * and reference cards, and the circuit kit (schematic switches, the 2D / 3D view). The shell, the lesson /
  * chapter / glossary pages, the lab kit, the film player and the account speak jim-learn/kit's words (with
  * this course's changes in src/site/text.ts). Lesson text lives in MDX (<slug>.mdx / <slug>.en.mdx), course
@@ -11,8 +11,10 @@ const zh = {
   nav: {
     tools: "工具箱",
     symbols: "符号速查",
+    sandbox: "电路沙盒",
     toolsKeywords: ["tools", "calculator", "计算器"],
     symbolsKeywords: ["symbol", "原理图符号"],
+    sandboxKeywords: ["sandbox", "spice", "mna", "oscilloscope", "示波器", "万用表", "沙盒"],
   },
   search: { tools: "工具" },
   home: {
@@ -39,8 +41,10 @@ const en: SiteText = {
   nav: {
     tools: "Toolbox",
     symbols: "Symbols",
+    sandbox: "Sandbox",
     toolsKeywords: ["tools", "calculator"],
     symbolsKeywords: ["symbol", "schematic symbols"],
+    sandboxKeywords: ["sandbox", "spice", "mna", "oscilloscope", "multimeter", "circuit"],
   },
   search: { tools: "Tools" },
   home: {

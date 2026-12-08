@@ -6,9 +6,10 @@ import { HomePage } from "@/site/HomePage"
 import { Shell } from "@/site/Shell"
 import { SITE } from "@/site/site.config"
 
-// Reference pages load on demand: the tools page pulls in the widget toolkit and KaTeX.
+// Reference and lab pages load on demand: the tools page pulls in the widget toolkit and KaTeX.
 const ToolsPage = React.lazy(() => import("@/site/ToolsPage").then((m) => ({ default: m.ToolsPage })))
 const SymbolsPage = React.lazy(() => import("@/site/SymbolsPage").then((m) => ({ default: m.SymbolsPage })))
+const SandboxPage = React.lazy(() => import("@/site/SandboxPage").then((m) => ({ default: m.SandboxPage })))
 const later = (el: React.ReactNode) => <React.Suspense fallback={<div className="min-h-dvh" aria-busy="true" />}>{el}</React.Suspense>
 
 /** The site's pages. Mounted twice: at the root in Chinese, under /en in English (src/site/site.config.ts published). */
@@ -19,6 +20,7 @@ function pages() {
     <Route key="lesson" path="learn/:chapterId/:lessonSlug" element={<LessonPage />} />,
     <Route key="tools" path="tools/:toolId?" element={later(<ToolsPage />)} />,
     <Route key="symbols" path="symbols" element={later(<SymbolsPage />)} />,
+    <Route key="sandbox" path="sandbox" element={later(<SandboxPage />)} />,
     <Route key="glossary" path="glossary" element={<GlossaryPage />} />,
     <Route key="missing" path="*" element={<NotFoundPage />} />,
   ]

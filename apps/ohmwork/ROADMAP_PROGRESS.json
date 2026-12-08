@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "target_repo": "https://github.com/cautonwong/cn-math-taxonomy",
   "target_branch": "feat/feynman-learn",
-  "updated_at": "2026-12-07T17:25:25-08:00",
+  "updated_at": "2026-12-07T18:37:40-08:00",
   "tasks": [
     {
       "id": "P1.1",
@@ -48,7 +48,9 @@
       "id": "P2.2",
       "phase": "Phase 2: 电路实验室核心能力跃迁",
       "title": "新增 /sandbox 自由电路沙盒（拖放元件连线、虚拟万用表表笔、双通道示波器波形）",
-      "status": "pending"
+      "status": "completed",
+      "completed_at": "2026-12-07T18:37:40-08:00",
+      "summary": "Added lazy-loaded /sandbox free circuit sandbox (src/site/SandboxPage.tsx, src/lab/sandbox-presets.ts) powered by src/lab/mna-solver.ts with 5 preset circuits, drag-or-click R/C/L/V/I/D/OPAMP component palette, live interactive SVG schematic & wiring editor, red/black virtual multimeter probes with >0.25 W resistor power warning, and dual-channel transient oscilloscope + AC Bode sweep; wired into App.tsx, Shell.tsx, and i18n/site.ts; verified tsc --noEmit, Vitest (sandbox + design-guards + shell + mna-solver + full 421-test suite), Vite build (2806 modules, SandboxPage.js 31.68 kB lazy chunk), and main-site tests (10 + 17 passed)."
     },
     {
       "id": "P2.3",
