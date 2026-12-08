@@ -1,0 +1,18 @@
+import { ChemistryLab } from "@/widgets/stem/ChemistryLab"
+
+Acid-base titration exhibits a sharp $\text{pH}$ jump at the equivalence point: $\text{pH} = 7.00$ for a strong acid + strong base, whereas titrating a weak acid ($\text{CH}_3\text{COOH}$) with $\text{NaOH}$ yields a basic equivalence point ($\text{pH} > 7$) due to conjugate-base hydrolysis. For reversible synthesis $\text{N}_2 + 3\text{H}_2 \rightleftharpoons 2\text{NH}_3\ (\Delta H < 0)$, **Le Chatelier's principle** predicts higher yield at higher pressure and lower temperature.
+
+<ChemistryLab mode="titration" />
+
+<Quiz
+  question="When 20 mL of 0.1 M CH₃COOH is titrated to the equivalence point with 20 mL of 0.1 M NaOH, what is the solution pH?"
+  options={["Exactly 7.00", "Basic (above 7, around 8.72)", "Acidic (below 7)"]}
+  answer={1}
+  explain="At equivalence, CH₃COO⁻ hydrolyzes in water to produce OH⁻, making the solution basic."
+  hints={["Only strong acid + strong base gives pH 7.00 at equivalence.", "", "Acetate hydrolysis produces OH⁻, not H⁺."]}
+/>
+
+## Summary
+
+- At the half-equivalence point of a weak acid titration, $\text{pH} = \text{p}K_a$.
+- Equilibrium shifts to counteract changes in concentration, pressure, or temperature.

@@ -30,6 +30,7 @@ export const CHAPTERS_EN: Record<string, Words> = {
   design: { title: "Circuit and PCB design", summary: "From an idea to a working board, and how to debug it." },
   physics: { title: "Interactive Physics Labs", summary: "Momentum collisions, simple harmonic motion, optics refraction and Faraday induction." },
   math: { title: "Interactive Math Labs", summary: "Derivatives & Riemann sums, conic eccentricity, 3D vector dot/cross products and probability distributions." },
+  chemistry: { title: "Interactive Chemistry Labs", summary: "Periodic orbitals, 3D VSEPR molecular geometry, acid-base titration & equilibrium, and electrochemistry." },
   boards: { title: "Open-source board teardowns", summary: "From the power input to the main chip: each board in a few blocks. Predict, read the schematic step by step, then try it." },
 }
 
@@ -102,4 +103,8 @@ export const LESSONS_EN: Record<string, Words & { keywords?: string[] }> = {
   "math/conic-sections": { title: "Conic sections and eccentricity", summary: "Vary eccentricity e and focus-directrix distance p to morph ellipses, parabolas and hyperbolas." },
   "math/vectors-3d-geometry": { title: "3D vectors and solid geometry", summary: "Inspect 3D dot products, projections, angles and cross-product normal areas interactively." },
   "math/probability-distributions": { title: "Probability: binomial and normal", summary: "Tune trials n, probability p and normal parameters to watch binomial bars converge to a bell curve." },
+  "chemistry/periodic-table-orbitals": { title: "Periodic table and atomic orbitals", summary: "Inspect electron shells, Aufbau subshell exceptions and electronegativity trends." },
+  "chemistry/molecular-geometry-3d": { title: "3D molecular geometry and hybridization", summary: "Rotate 3D VSEPR ball-and-stick models to compare bond angles and polarity." },
+  "chemistry/acid-base-equilibrium": { title: "Acid-base titration and chemical equilibrium", summary: "Plot strong/weak acid titration curves and explore Le Chatelier shifts in ammonia synthesis." },
+  "chemistry/electrochemistry-cells": { title: "Galvanic and electrolytic cells", summary: "Compare Daniell cells and CuCl₂ electrolysis with live Nernst potential readouts." },
 }

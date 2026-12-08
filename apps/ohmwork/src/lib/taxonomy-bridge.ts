@@ -21,6 +21,26 @@ export const MAIN_SITE_LINKS: MainSiteLink[] = [
 ]
 
 export const LESSON_TAXONOMY_MAP: Record<string, TaxonomyTopicLink[]> = {
+  "chemistry/periodic-table-orbitals": [
+    { id: "cnk_h015", subject: "chemistry", label: "原子结构与元素周期表", labelEn: "Atomic Structure & Periodic Table" },
+    { id: "cnk_h016", subject: "chemistry", label: "元素周期律", labelEn: "Periodic Law" },
+    { id: "cnk_h067", subject: "chemistry", label: "原子结构与元素的性质", labelEn: "Atomic Orbitals & Properties" },
+  ],
+  "chemistry/molecular-geometry-3d": [
+    { id: "cnk_h070", subject: "chemistry", label: "分子的空间结构", labelEn: "3D Molecular Geometry" },
+    { id: "cnk_h071", subject: "chemistry", label: "分子结构与物质的性质", labelEn: "Molecular Structure & Polarity" },
+    { id: "cnk_h017", subject: "chemistry", label: "化学键", labelEn: "Chemical Bonds" },
+  ],
+  "chemistry/acid-base-equilibrium": [
+    { id: "cnk_h053", subject: "chemistry", label: "水的电离和溶液的pH", labelEn: "Water Ionization & pH" },
+    { id: "cnk_h057", subject: "chemistry", label: "强酸与强碱的中和滴定", labelEn: "Acid-Base Titration" },
+    { id: "cnk_h047", subject: "chemistry", label: "化学平衡", labelEn: "Chemical Equilibrium" },
+  ],
+  "chemistry/electrochemistry-cells": [
+    { id: "cnk_h059", subject: "chemistry", label: "原电池", labelEn: "Galvanic Cells" },
+    { id: "cnk_h060", subject: "chemistry", label: "电解池", labelEn: "Electrolytic Cells" },
+    { id: "cnk_h004", subject: "chemistry", label: "氧化还原反应", labelEn: "Redox Reactions" },
+  ],
   "math/calculus-derivative-integral": [
     { id: "cnm_h217", subject: "math", label: "导数的概念", labelEn: "Concept of Derivative" },
     { id: "cnm_h219", subject: "math", label: "导数的几何意义", labelEn: "Geometric Meaning of Derivative" },
@@ -166,6 +186,7 @@ const CHAPTER_FALLBACK_MAP: Record<string, TaxonomyTopicLink[]> = {
   design: [{ id: "cnp_h079", subject: "physics", label: "闭合电路与工程设计", labelEn: "Circuit Design" }],
   physics: [{ id: "cnp_h093", subject: "physics", label: "动量守恒定律", labelEn: "Momentum Conservation" }],
   math: [{ id: "cnm_h217", subject: "math", label: "导数的概念", labelEn: "Derivatives" }],
+  chemistry: [{ id: "cnk_h015", subject: "chemistry", label: "原子结构与元素周期表", labelEn: "Periodic Table" }],
 }
 
 export function getLinkedTopics(chapterId?: string, lessonSlug?: string): TaxonomyTopicLink[] {

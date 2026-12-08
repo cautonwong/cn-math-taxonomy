@@ -1650,6 +1650,96 @@
         "Core",
         "About 12 min"
       ]
+    },
+    "/learn/chemistry": {
+      "kicker": "跨学科交互实验室",
+      "title": "化学交互实验",
+      "summary": "元素周期表与电子轨道排布、3D VSEPR 分子空间构型、酸碱中和滴定与化学平衡、原电池与电解池。",
+      "meta": [
+        "4 节课",
+        "约 50 分钟"
+      ]
+    },
+    "/learn/chemistry/periodic-table-orbitals": {
+      "kicker": "化学交互实验 · 第 1 课",
+      "title": "元素周期表与电子轨道",
+      "summary": "点击切换 1–29 号元素，观察核外电子分层排布、能级跃迁特例与电负性递变。",
+      "meta": [
+        "基础",
+        "约 12 分钟"
+      ]
+    },
+    "/learn/chemistry/molecular-geometry-3d": {
+      "kicker": "化学交互实验 · 第 2 课",
+      "title": "3D 分子构型与杂化轨道",
+      "summary": "自由旋转 CO₂、H₂O、NH₃、CH₄ 三维球棍投影，验证 VSEPR 孤电子对对键角的压缩。",
+      "meta": [
+        "基础",
+        "约 12 分钟"
+      ]
+    },
+    "/learn/chemistry/acid-base-equilibrium": {
+      "kicker": "化学交互实验 · 第 3 课",
+      "title": "酸碱滴定曲线与化学平衡",
+      "summary": "实时绘制强酸/弱酸中和滴定曲线与酚酞变色点，调节压强温度观察合成氨平衡移动。",
+      "meta": [
+        "进阶",
+        "约 14 分钟"
+      ]
+    },
+    "/learn/chemistry/electrochemistry-cells": {
+      "kicker": "化学交互实验 · 第 4 课",
+      "title": "原电池与电解池电化学",
+      "summary": "切换铜锌、铁铜原电池与电解 CuCl₂ 装置，结合能斯特方程实时演算电极电势。",
+      "meta": [
+        "进阶",
+        "约 12 分钟"
+      ]
+    },
+    "/en/learn/chemistry": {
+      "kicker": "Interdisciplinary STEM Labs",
+      "title": "Interactive Chemistry Labs",
+      "summary": "Periodic orbitals, 3D VSEPR molecular geometry, acid-base titration & equilibrium, and electrochemistry.",
+      "meta": [
+        "4 lessons",
+        "About 50 min"
+      ]
+    },
+    "/en/learn/chemistry/periodic-table-orbitals": {
+      "kicker": "Interactive Chemistry Labs · Lesson 1",
+      "title": "Periodic table and atomic orbitals",
+      "summary": "Inspect electron shells, Aufbau subshell exceptions and electronegativity trends.",
+      "meta": [
+        "Core",
+        "About 12 min"
+      ]
+    },
+    "/en/learn/chemistry/molecular-geometry-3d": {
+      "kicker": "Interactive Chemistry Labs · Lesson 2",
+      "title": "3D molecular geometry and hybridization",
+      "summary": "Rotate 3D VSEPR ball-and-stick models to compare bond angles and polarity.",
+      "meta": [
+        "Core",
+        "About 12 min"
+      ]
+    },
+    "/en/learn/chemistry/acid-base-equilibrium": {
+      "kicker": "Interactive Chemistry Labs · Lesson 3",
+      "title": "Acid-base titration and chemical equilibrium",
+      "summary": "Plot strong/weak acid titration curves and explore Le Chatelier shifts in ammonia synthesis.",
+      "meta": [
+        "Advanced",
+        "About 14 min"
+      ]
+    },
+    "/en/learn/chemistry/electrochemistry-cells": {
+      "kicker": "Interactive Chemistry Labs · Lesson 4",
+      "title": "Galvanic and electrolytic cells",
+      "summary": "Compare Daniell cells and CuCl₂ electrolysis with live Nernst potential readouts.",
+      "meta": [
+        "Advanced",
+        "About 12 min"
+      ]
     }
   }
 }

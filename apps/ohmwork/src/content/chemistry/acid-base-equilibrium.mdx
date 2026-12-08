@@ -1,0 +1,18 @@
+import { ChemistryLab } from "@/widgets/stem/ChemistryLab"
+
+酸碱中和滴定的核心是等物质的量反应点附近 $\text{pH}$ 的突跃：强碱滴定强酸等当点 $\text{pH}=7.00$；强碱滴定弱酸（如 $\text{CH}_3\text{COOH}$）由于生成的强碱弱酸盐水解呈碱性，等当点 $\text{pH}>7$，宜选用**酚酞**作指示剂。而在可逆反应 $\text{N}_2 + 3\text{H}_2 \rightleftharpoons 2\text{NH}_3\ (\Delta H < 0)$ 中，**勒夏特列原理**指出增大压强或降低温度均使平衡向放热、气体分子数减少的方向移动。
+
+<ChemistryLab mode="titration" />
+
+<Quiz
+  question="用 0.1 mol/L NaOH 溶液滴定等浓度等体积的醋酸（CH₃COOH），到达等当点时溶液的 pH 约为多少？"
+  options={["等于 7.00", "大于 7（约 8.72），呈碱性", "小于 7，呈酸性"]}
+  answer={1}
+  explain="等当点溶质为 CH₃COONa，CH₃COO⁻ 水解产生 OH⁻ 使溶液显碱性（pH ≈ 8.72）。"
+  hints={["强酸强碱等当点才是 7.00。", "", "醋酸根水解显碱性而非酸性。"]}
+/>
+
+## 小结
+
+- 弱酸被强碱滴定在半等当点（$V = 10\text{ mL}$）附近存在缓冲区间，满足 $\text{pH} = \text{p}K_a$。
+- 改变温度、压强或浓度时，化学平衡总是向减弱这种改变的方向移动。

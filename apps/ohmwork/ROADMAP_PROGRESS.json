@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "target_repo": "https://github.com/cautonwong/cn-math-taxonomy",
   "target_branch": "feat/feynman-learn",
-  "updated_at": "2026-12-07T22:57:30-08:00",
+  "updated_at": "2026-12-08T01:19:20-08:00",
   "tasks": [
     {
       "id": "P1.1",
@@ -88,7 +88,9 @@
       "id": "P3.3",
       "phase": "Phase 3: 多学科交互实验扩编",
       "title": "化学交互模块（元素周期表与轨道、3D 分子构型、酸碱滴定与化学平衡、电化学）及主站图谱联动",
-      "status": "pending"
+      "status": "completed",
+      "completed_at": "2026-12-08T01:19:20-08:00",
+      "summary": "Added Interactive Chemistry module under stem stage: ChemistryLab widget (src/widgets/stem/ChemistryLab.tsx) with 4 real-time simulators (Bohr shell & orbital configuration with Cu 3d10 4s1 exception, 3D rotatable VSEPR molecular geometry for CO2/H2O/NH3/CH4, strong/weak acid-base titration curve & Le Chatelier NH3 equilibrium, and Nernst galvanic/electrolytic cells), 4 bilingual MDX lessons (chemistry/periodic-table-orbitals, molecular-geometry-3d, acid-base-equilibrium, electrochemistry-cells) with quizzes, bidirectional taxonomy-bridge links to real data/topics.json chemistry IDs (cnk_h004..cnk_h071), synced public/og/manifest.json & OG PNGs, and added src/tests/chemistry-lab.test.tsx. Verified tsc --noEmit, Vitest (6 files / 43 tests passed), Vite build (2842 modules, 6.20s), and main-site tests (10 + 17 passed)."
     },
     {
       "id": "P3.4",

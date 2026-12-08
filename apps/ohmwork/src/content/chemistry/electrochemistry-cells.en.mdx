@@ -1,0 +1,22 @@
+import { ChemistryLab } from "@/widgets/stem/ChemistryLab"
+
+A **galvanic cell** converts spontaneous redox energy into electricity (oxidation at the anode, reduction at the cathode), governed by the Nernst equation:
+
+$$E = E^\circ - \frac{0.0592}{n}\lg Q$$
+
+An **electrolytic cell** uses external DC voltage to drive non-spontaneous reactions (such as plating $\text{Cu}$ at the cathode and evolving $\text{Cl}_2$ at the anode from $\text{CuCl}_2$).
+
+<ChemistryLab mode="electrochem" />
+
+<Quiz
+  question="In a Zn-Cu Daniell galvanic cell, how do electrons flow through the external wire?"
+  options={["From the Zn anode to the Cu cathode", "From the Cu cathode to the Zn anode", "Directly through the salt bridge"]}
+  answer={0}
+  explain="Zn is oxidized at the anode and releases electrons that travel through the external wire to reduce Cu²⁺ at the cathode."
+  hints={["", "Cu is the cathode where reduction happens.", "Only ions migrate through the salt bridge; electrons move in the wire."]}
+/>
+
+## Summary
+
+- Oxidation always occurs at the anode; reduction always occurs at the cathode.
+- Decreasing the reaction quotient $Q$ increases cell voltage $E$.

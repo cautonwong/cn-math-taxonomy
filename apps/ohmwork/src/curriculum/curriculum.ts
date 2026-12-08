@@ -1,4 +1,4 @@
-import { Activity, Atom, AudioWaveform, BatteryCharging, Binary, CircuitBoard, Cpu, Microchip, RadioTower, ScanSearch, Shapes, Sigma, Thermometer, Triangle, Zap } from "lucide-react"
+import { Activity, Atom, AudioWaveform, BatteryCharging, Binary, CircuitBoard, Cpu, FlaskConical, Microchip, RadioTower, ScanSearch, Shapes, Sigma, Thermometer, Triangle, Zap } from "lucide-react"
 import { defineCurriculum, type Stage } from "jim-learn/kit/config"
 import { CHAPTERS_EN, LESSONS_EN, STAGES_EN } from "./curriculum.en.ts"
 
@@ -241,6 +241,18 @@ export const STAGES: Stage[] = [
           { slug: "conic-sections", title: "圆锥曲线与离心率", summary: "调节离心率 e 与焦准距 p，看椭圆、抛物线、双曲线如何由同一统一定义演化。", level: "基础", minutes: 12, keywords: ["conic", "椭圆", "双曲线", "抛物线", "离心率", "焦点"] },
           { slug: "vectors-3d-geometry", title: "空间向量与立体几何", summary: "调节三维向量坐标与视角，实时查看点积夹角、投影长度与叉积法向量面积。", level: "进阶", minutes: 12, keywords: ["vector", "空间向量", "点积", "叉积", "立体几何", "投影"] },
           { slug: "probability-distributions", title: "概率分布：二项与正态", summary: "改变试验次数 n、成功概率 p 与正态参数，见证二项分布向正态钟形曲线收敛。", level: "基础", minutes: 12, keywords: ["probability", "二项分布", "正态分布", "均值", "方差", "中心极限定理"] },
+        ],
+      },
+      {
+        id: "chemistry",
+        title: "化学交互实验",
+        summary: "元素周期表与电子轨道排布、3D VSEPR 分子空间构型、酸碱中和滴定与化学平衡、原电池与电解池。",
+        icon: FlaskConical,
+        lessons: [
+          { slug: "periodic-table-orbitals", title: "元素周期表与电子轨道", summary: "点击切换 1–29 号元素，观察核外电子分层排布、能级跃迁特例与电负性递变。", level: "基础", minutes: 12, keywords: ["periodic", "电子排布", "原子轨道", "构造原理", "电负性"] },
+          { slug: "molecular-geometry-3d", title: "3D 分子构型与杂化轨道", summary: "自由旋转 CO₂、H₂O、NH₃、CH₄ 三维球棍投影，验证 VSEPR 孤电子对对键角的压缩。", level: "基础", minutes: 12, keywords: ["VSEPR", "分子构型", "杂化", "键角", "极性"] },
+          { slug: "acid-base-equilibrium", title: "酸碱滴定曲线与化学平衡", summary: "实时绘制强酸/弱酸中和滴定曲线与酚酞变色点，调节压强温度观察合成氨平衡移动。", level: "进阶", minutes: 14, keywords: ["titration", "滴定", "pH", "缓冲", "化学平衡", "勒夏特列"] },
+          { slug: "electrochemistry-cells", title: "原电池与电解池电化学", summary: "切换铜锌、铁铜原电池与电解 CuCl₂ 装置，结合能斯特方程实时演算电极电势。", level: "进阶", minutes: 12, keywords: ["electrochemistry", "原电池", "电解池", "能斯特方程", "氧化还原"] },
         ],
       },
     ],
