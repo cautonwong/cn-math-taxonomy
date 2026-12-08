@@ -1,3 +1,4 @@
+import { FaultLabWidget } from "@/widgets/FaultLabWidget"
 import { RcFilterLab } from "@/widgets/ac-signals/RcFilterLab"
 
 The last lesson ended with this: a capacitor's reactance gets smaller as the frequency rises. Wire it up with a resistor as a voltage divider, and the divider ratio changes with frequency. That's a **filter**: it lets some frequencies through and weakens others. The RC filter, made of just one resistor and one capacitor, is the most common kind in circuits.
@@ -80,6 +81,10 @@ Keep the signal you want below 1/5 of $f_c$, and the interference you want to re
   explain="Past the cutoff frequency it falls by 20 dB per decade, which means the amplitude shrinks to 1/10."
   hints={["0.707 holds only at the cutoff frequency. Above it, the output keeps falling.", "", "1/100 is −40 dB. How much does a first-order low-pass attenuate at 10 times its cutoff?"]}
 />
+
+## Real Parts & Board Repair
+
+<FaultLabWidget scenario="rc-lowpass" />
 
 ## Summary
 

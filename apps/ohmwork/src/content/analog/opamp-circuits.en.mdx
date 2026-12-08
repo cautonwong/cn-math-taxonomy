@@ -1,3 +1,4 @@
+import { FaultLabWidget } from "@/widgets/FaultLabWidget"
 import { OpampGainLab } from "@/widgets/analog/OpampGainLab"
 import { GainBandwidthLab } from "@/widgets/analog/GainBandwidthLab"
 
@@ -103,6 +104,10 @@ Three more parameters to glance at when choosing a part:
 <Tip title="Choosing resistor values">
 Feedback resistors are usually 1 kΩ to 100 kΩ. Too small, and the op-amp has to put out a lot of current for nothing; too large, and the errors from noise and input current grow. If you need a gain above 100, two stages work better than forcing it out of one.
 </Tip>
+
+## Real Parts & Board Repair
+
+<FaultLabWidget scenario="opamp-noninv" />
 
 ## Summary
 

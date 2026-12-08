@@ -1,3 +1,4 @@
+import { FaultLabWidget } from "@/widgets/FaultLabWidget"
 import { RcFilterLab } from "@/widgets/ac-signals/RcFilterLab"
 
 上一课的结论是：电容的容抗随频率升高而变小。把它和一只电阻接成分压器，分压比就会跟着频率变。这就是**滤波器**：让一部分频率通过，把另一部分削弱。只用一只电阻、一只电容的 RC 滤波器，是电路里最常见的一种。
@@ -80,6 +81,10 @@ $RC$ 就是电容那一课的时间常数 $\tau$，所以 $f_c = 1/(2\pi\tau)$�
   explain="过了截止频率，每十倍频衰减 20 dB，也就是幅度缩小到 1/10。"
   hints={["0.707 倍只出现在截止频率上。频率再往上，输出还会继续下降。", "", "1/100 是 −40 dB。一阶低通在 10 倍截止频率处衰减多少分贝？"]}
 />
+
+## 真实器件与修板子排障
+
+<FaultLabWidget scenario="rc-lowpass" />
 
 ## 小结
 

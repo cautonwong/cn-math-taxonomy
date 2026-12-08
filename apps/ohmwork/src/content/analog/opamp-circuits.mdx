@@ -1,3 +1,4 @@
+import { FaultLabWidget } from "@/widgets/FaultLabWidget"
 import { OpampGainLab } from "@/widgets/analog/OpampGainLab"
 import { GainBandwidthLab } from "@/widgets/analog/GainBandwidthLab"
 
@@ -103,6 +104,10 @@ $$
 <Tip title="电阻怎么取">
 反馈电阻一般取 1 kΩ 到 100 kΩ。太小，运放要白白输出很大的电流；太大，噪声和输入电流造成的误差都会变大。需要 100 倍以上的增益时，分成两级比一级硬扛更好。
 </Tip>
+
+## 真实器件与修板子排障
+
+<FaultLabWidget scenario="opamp-noninv" />
 
 ## 小结
 

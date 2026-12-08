@@ -1,3 +1,4 @@
+import { FaultLabWidget } from "@/widgets/FaultLabWidget"
 import { KclNodeLab } from "@/widgets/basics/KclNodeLab"
 import { VoltageDividerLab } from "@/widgets/basics/VoltageDividerLab"
 
@@ -106,6 +107,10 @@ Using a divider to get 3.3 V from 5 V to power a module won't work. Whenever the
   explain="Vout = 12 V × 10 ÷ (30 + 10) = 3 V. 9 V is the drop across R1; you get it if you mix up R1 and R2."
   hints={["4 V is 12 × 10 ÷ 30, comparing R2 with R1 alone. The divider formula divides by the sum of both.", "9 V is the drop across the 30 kΩ resistor. Which resistor is the output taken across?", ""]}
 />
+
+## Real Parts & Board Repair
+
+<FaultLabWidget scenario="voltage-divider" />
 
 ## Summary
 

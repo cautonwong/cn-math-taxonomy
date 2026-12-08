@@ -1,6 +1,8 @@
 import * as React from "react"
 import { Activity, CircuitBoard, Gauge, Layers, Plus, RotateCcw, Sliders, Trash2 } from "lucide-react"
 import { useLocale } from "jim-learn/kit"
+import { FAULT_SCENARIOS, type FaultScenarioId } from "@/lab/fault-engine"
+import { FaultLabWidget } from "@/widgets/FaultLabWidget"
 import {
   solveDC,
   solveTransient,
@@ -82,6 +84,7 @@ export function SandboxPage() {
   const [bodeStartHz, setBodeStartHz] = React.useState<number>(SANDBOX_PRESETS[0].bodeStartHz)
   const [bodeStopHz, setBodeStopHz] = React.useState<number>(SANDBOX_PRESETS[0].bodeStopHz)
   const [dragKind, setDragKind] = React.useState<ComponentKind | null>(null)
+  const [faultScenario, setFaultScenario] = React.useState<FaultScenarioId>("voltage-divider")
 
   const nodes = React.useMemo(() => listCircuitNodes(components), [components])
   const nonGroundNodes = React.useMemo(() => nodes.filter((n) => n !== "0"), [nodes])
@@ -771,6 +774,29 @@ export function SandboxPage() {
           </section>
         </div>
       </div>
+      {/* Integrated Real-Device, Fault Injection & Board-Repair Bench */}
+      <section className="mt-8 border-t border-hairline pt-6" aria-label={isZh ? "修板子排障挑战台" : "Board-Repair Bench"}>
+        <div className="mb-3 flex flex-wrap items-center gap-2">
+          {(Object.keys(FAULT_SCENARIOS) as FaultScenarioId[]).map((id) => {
+            const active = faultScenario === id
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setFaultScenario(id)}
+                className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+                  active
+                    ? "border-accent bg-accent/10 text-accent"
+                    : "border-hairline bg-surface text-ink hover:bg-surface-sunken"
+                }`}
+              >
+                {FAULT_SCENARIOS[id].title[isZh ? "zh" : "en"]}
+              </button>
+            )
+          })}
+        </div>
+        <FaultLabWidget scenario={faultScenario} />
+      </section>
     </main>
   )
 }

@@ -1,3 +1,4 @@
+import { FaultLabWidget } from "@/widgets/FaultLabWidget"
 import { KclNodeLab } from "@/widgets/basics/KclNodeLab"
 import { VoltageDividerLab } from "@/widgets/basics/VoltageDividerLab"
 
@@ -106,6 +107,10 @@ $$
   explain="Vout = 12 V × 10 ÷ (30 + 10) = 3 V。9 V 是 R1 上的压降，把 R1 和 R2 弄反就会得到它。"
   hints={["4 V 是 12 × 10 ÷ 30，只拿 R2 比了 R1。分压公式的分母是两只电阻的和。", "9 V 是 30 kΩ 那只上的压降。输出取自哪一只电阻两端？", ""]}
 />
+
+## 真实器件与修板子排障
+
+<FaultLabWidget scenario="voltage-divider" />
 
 ## 小结
 

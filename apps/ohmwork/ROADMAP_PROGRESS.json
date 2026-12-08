@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "target_repo": "https://github.com/cautonwong/cn-math-taxonomy",
   "target_branch": "feat/feynman-learn",
-  "updated_at": "2026-12-07T18:37:40-08:00",
+  "updated_at": "2026-12-07T20:31:00-08:00",
   "tasks": [
     {
       "id": "P1.1",
@@ -56,7 +56,9 @@
       "id": "P2.3",
       "phase": "Phase 2: 电路实验室核心能力跃迁",
       "title": "为关键电路课程加入真实器件模式/故障注入开关与章末修板子排障互动题",
-      "status": "pending"
+      "status": "completed",
+      "completed_at": "2026-12-07T20:31:00-08:00",
+      "summary": "Created MNA-backed real-device parasitic & fault-injection engine (src/lab/fault-engine.ts) and bilingual FaultLabWidget (src/widgets/FaultLabWidget.tsx) with 5 board-repair troubleshooting challenges (voltage-divider, rc-lowpass, opamp-noninv, diode-limiter, power-rail); embedded into 3 core MDX lessons (zh+en: voltage-divider, rc-filters, opamp-circuits) and integrated into /sandbox; added src/tests/fault-lab.test.tsx. Verified tsc --noEmit, full Vitest (19 files / 423 tests passed), Vite build (2808 modules, 0 warnings), and main-site tests (10 + 17 passed)."
     },
     {
       "id": "P2.4",
